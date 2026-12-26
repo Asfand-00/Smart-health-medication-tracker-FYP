@@ -10,10 +10,9 @@ export default function ExportButton({ patientId, className = '' }) {
     try {
       const data = await adherenceService.exportData({
         patientId,
-        format: 'csv'
+        format: 'csv',
       });
 
-      // Create downloadable blob
       const blob = new Blob([data], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
@@ -37,19 +36,17 @@ export default function ExportButton({ patientId, className = '' }) {
 
   return (
     <div className={`flex flex-wrap gap-2 ${className}`}>
-      {/* CSV Export */}
       <button
         onClick={handleExportCsv}
         disabled={loading}
-        className="flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-700 active:scale-95 border border-slate-700 text-slate-200 text-xs font-semibold rounded-xl shadow transition cursor-pointer"
+        className="flex items-center gap-2 px-4 py-2 bg-white hover:bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold rounded-xl shadow-sm transition cursor-pointer"
       >
         <span>📥</span> {loading ? 'Exporting...' : 'Export CSV'}
       </button>
 
-      {/* Browser PDF Print */}
       <button
         onClick={handlePrint}
-        className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 active:scale-95 text-white text-xs font-semibold rounded-xl shadow transition cursor-pointer"
+        className="btn-primary flex items-center gap-2 px-4 py-2 text-xs rounded-xl cursor-pointer"
       >
         <span>🖨️</span> Print / PDF Report
       </button>

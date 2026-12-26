@@ -1,128 +1,249 @@
 /* ============================================================
    GLOBAL STYLES — index.css
-   ============================================================
-   This file loads Tailwind's base styles and adds custom
-   global CSS that Tailwind alone can't handle.
-
-   Tailwind's 3 layers:
-   @tailwind base      → normalizes browser defaults
-   @tailwind components → component-level classes
-   @tailwind utilities  → all the utility classes (flex, p-4, etc.)
+   Soft Pinkish & Whitish Light Healthcare Theme
+   (with preserved Alzheimer's high-contrast & text-size accessibility)
    ============================================================ */
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ── Custom Base Styles ──────────────────────────────────── */
 @layer base {
-  /* Apply Inter font globally */
   html {
     font-family: 'Inter', system-ui, sans-serif;
     scroll-behavior: smooth;
   }
 
   body {
-    @apply bg-slate-950 text-white antialiased;
+    background:
+      radial-gradient(circle at top left, rgba(255, 228, 236, 0.85), transparent 42%),
+      radial-gradient(circle at bottom right, rgba(252, 231, 243, 0.75), transparent 45%),
+      #fff8fa;
+    color: #2d1624;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
   }
 
-  /* Remove default focus outline and replace with custom */
   *:focus {
     outline: none;
   }
 
   *:focus-visible {
-    @apply ring-2 ring-blue-500 ring-offset-2 ring-offset-slate-900;
+    @apply ring-2 ring-rose-400 ring-offset-2 ring-offset-white;
   }
 
-  /* Custom scrollbar styling */
   ::-webkit-scrollbar {
-    width: 6px;
+    width: 7px;
+    height: 7px;
   }
   ::-webkit-scrollbar-track {
-    @apply bg-slate-900;
+    background: #fff1f5;
   }
   ::-webkit-scrollbar-thumb {
-    @apply bg-slate-600 rounded-full;
+    background: #f9a8c3;
+    border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-slate-500;
+    background: #f472a0;
   }
 }
 
-/* ── Reusable Component Classes (using @layer components) ── */
 @layer components {
-
-  /* Glassmorphism card effect */
   .glass-card {
-    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl;
+    @apply bg-white/95 backdrop-blur-md border border-rose-100 rounded-2xl;
+    box-shadow: 0 6px 24px rgba(225, 29, 92, 0.055), 0 1px 3px rgba(45, 22, 36, 0.04);
   }
 
-  /* Gradient text utility */
   .gradient-text {
-    @apply bg-gradient-to-r from-blue-400 to-teal-400 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-rose-500 via-pink-500 to-fuchsia-500 bg-clip-text text-transparent;
   }
 
-  /* Primary button */
   .btn-primary {
-    @apply bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-teal-500
-           text-white font-semibold py-3 px-6 rounded-xl
-           transition-all duration-300 transform hover:scale-[1.02]
-           shadow-lg hover:shadow-blue-500/25 disabled:opacity-50
+    @apply bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600
+           text-white font-semibold py-2.5 px-5 rounded-xl
+           transition-all duration-200 transform hover:scale-[1.01]
+           shadow-md hover:shadow-rose-400/30 disabled:opacity-50
            disabled:cursor-not-allowed disabled:transform-none;
   }
 
-  /* Secondary / outline button */
   .btn-secondary {
-    @apply border border-white/20 hover:border-white/40 text-white/80 hover:text-white
-           font-medium py-3 px-6 rounded-xl transition-all duration-200
-           hover:bg-white/5 disabled:opacity-50;
+    @apply bg-white border border-rose-200 hover:border-rose-300 text-rose-700 hover:text-rose-800
+           font-medium py-2.5 px-5 rounded-xl transition-all duration-200
+           hover:bg-rose-50 disabled:opacity-50;
   }
 
-  /* Form input field */
   .input-field {
-    @apply w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3
-           text-white placeholder-white/30 text-sm
-           focus:border-blue-500 focus:bg-white/10
+    @apply w-full bg-white border border-rose-200 rounded-xl px-4 py-2.5
+           text-ink placeholder-rose-300 text-sm
+           focus:border-rose-400 focus:ring-2 focus:ring-rose-200/70
            transition-all duration-200;
   }
 
-  /* Form label */
   .input-label {
-    @apply block text-sm font-medium text-white/70 mb-1.5;
+    @apply block text-xs font-semibold text-ink-soft mb-1.5;
   }
 
-  /* Error message below input */
   .input-error {
-    @apply text-red-400 text-xs mt-1 flex items-center gap-1;
+    @apply text-rose-600 text-xs mt-1 flex items-center gap-1 font-medium;
   }
 
-  /* Dashboard stat card */
   .stat-card {
-    @apply glass-card p-6 hover:bg-white/10 transition-all duration-300
-           hover:scale-[1.02] cursor-default;
+    @apply glass-card p-5 hover:border-rose-200 transition-all duration-200
+           hover:-translate-y-0.5 cursor-default;
   }
 
-  /* Sidebar nav link */
   .nav-link {
-    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-white/60
-           hover:text-white hover:bg-white/10 transition-all duration-200
+    @apply flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-ink-soft
+           hover:text-rose-700 hover:bg-rose-50 transition-all duration-150
            font-medium text-sm;
   }
 
   .nav-link.active {
-    @apply text-white bg-blue-600/30 border border-blue-500/30;
+    @apply text-rose-700 bg-gradient-to-r from-rose-100/90 to-pink-50 border border-rose-200/80 font-semibold shadow-sm;
   }
 
-  /* Role badge */
   .role-badge {
-    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold;
   }
 }
 
-/* ── Alzheimer-Friendly Accessibility Overrides ─────────────────────────── */
+/* ── Legacy Dark Utility Light-Pink Harmonizer (non-high-contrast only) ──
+   Ensures older Sprint 2-6 pages blend seamlessly into the soft pinkish-white
+   theme without any dark blocks or invisible white-on-white text. */
+html:not(.accessibility-contrast) .bg-slate-950,
+html:not(.accessibility-contrast) .bg-slate-900,
+html:not(.accessibility-contrast) .bg-slate-900\/90,
+html:not(.accessibility-contrast) .bg-slate-900\/80,
+html:not(.accessibility-contrast) .bg-slate-900\/50,
+html:not(.accessibility-contrast) .bg-slate-900\/40,
+html:not(.accessibility-contrast) .bg-gray-900 {
+  background-color: #ffffff !important;
+  color: #2d1624;
+}
 
-/* High Contrast Mode */
+html:not(.accessibility-contrast) .bg-slate-950\/60,
+html:not(.accessibility-contrast) .bg-slate-950\/40,
+html:not(.accessibility-contrast) .bg-slate-950\/30,
+html:not(.accessibility-contrast) .bg-slate-950\/20,
+html:not(.accessibility-contrast) .bg-slate-850,
+html:not(.accessibility-contrast) .bg-slate-800,
+html:not(.accessibility-contrast) .bg-slate-800\/80,
+html:not(.accessibility-contrast) .bg-black\/20 {
+  background-color: #fff3f6 !important;
+  color: #2d1624;
+}
+
+html:not(.accessibility-contrast) .border-slate-800,
+html:not(.accessibility-contrast) .border-slate-850,
+html:not(.accessibility-contrast) .border-slate-700,
+html:not(.accessibility-contrast) .border-slate-700\/80,
+html:not(.accessibility-contrast) .border-slate-700\/50,
+html:not(.accessibility-contrast) .border-white\/10,
+html:not(.accessibility-contrast) .border-white\/5 {
+  border-color: #ffe0e9 !important;
+}
+
+html:not(.accessibility-contrast) .bg-white\/5,
+html:not(.accessibility-contrast) .bg-white\/10 {
+  background-color: #fff5f8 !important;
+}
+
+html:not(.accessibility-contrast) .hover\:bg-white\/10:hover,
+html:not(.accessibility-contrast) .hover\:bg-slate-800:hover,
+html:not(.accessibility-contrast) .hover\:bg-slate-750:hover,
+html:not(.accessibility-contrast) .hover\:bg-slate-700:hover {
+  background-color: #ffe8ef !important;
+}
+
+/* Harmonize text classes inside legacy dark containers (preserve solid button/badge white text) */
+html:not(.accessibility-contrast) .glass-card > .text-white,
+html:not(.accessibility-contrast) .glass-card h1.text-white,
+html:not(.accessibility-contrast) .glass-card h2.text-white,
+html:not(.accessibility-contrast) .glass-card h3.text-white,
+html:not(.accessibility-contrast) .glass-card h4.text-white,
+html:not(.accessibility-contrast) .stat-card .text-white,
+html:not(.accessibility-contrast) .bg-slate-900 h1.text-white,
+html:not(.accessibility-contrast) .bg-slate-900 h2.text-white,
+html:not(.accessibility-contrast) .bg-slate-900 h3.text-white,
+html:not(.accessibility-contrast) .bg-slate-900 h4.text-white,
+html:not(.accessibility-contrast) .bg-slate-900 .text-white,
+html:not(.accessibility-contrast) .bg-slate-900 .text-slate-200,
+html:not(.accessibility-contrast) .bg-slate-900 .text-slate-300,
+html:not(.accessibility-contrast) .bg-slate-900 .text-slate-350,
+html:not(.accessibility-contrast) .bg-slate-950\/40 .text-white,
+html:not(.accessibility-contrast) .bg-slate-950\/40 .text-slate-200,
+html:not(.accessibility-contrast) .bg-slate-950\/40 .text-slate-300,
+html:not(.accessibility-contrast) .bg-slate-800 .text-slate-200,
+html:not(.accessibility-contrast) .bg-slate-800 .text-slate-300,
+html:not(.accessibility-contrast) .bg-white\/5 .text-white,
+html:not(.accessibility-contrast) main .text-white\/90,
+html:not(.accessibility-contrast) main .text-white\/80,
+html:not(.accessibility-contrast) main .text-white\/70,
+html:not(.accessibility-contrast) main .text-white\/60,
+html:not(.accessibility-contrast) main .text-white\/50,
+html:not(.accessibility-contrast) main .text-white\/40,
+html:not(.accessibility-contrast) main .text-white\/30 {
+  color: #3d2131;
+}
+
+/* Re-enforce white text on solid accent buttons / badges / avatars */
+html:not(.accessibility-contrast) button.bg-rose-500,
+html:not(.accessibility-contrast) button.bg-rose-600,
+html:not(.accessibility-contrast) button.bg-pink-500,
+html:not(.accessibility-contrast) button.bg-pink-600,
+html:not(.accessibility-contrast) button.bg-blue-600,
+html:not(.accessibility-contrast) button.bg-emerald-600,
+html:not(.accessibility-contrast) button.bg-teal-600,
+html:not(.accessibility-contrast) button.bg-purple-600,
+html:not(.accessibility-contrast) a.bg-rose-500,
+html:not(.accessibility-contrast) a.bg-rose-600,
+html:not(.accessibility-contrast) a.bg-blue-600,
+html:not(.accessibility-contrast) a.bg-emerald-600,
+html:not(.accessibility-contrast) .btn-primary,
+html:not(.accessibility-contrast) .bg-gradient-to-br.text-white,
+html:not(.accessibility-contrast) .bg-rose-600.text-white,
+html:not(.accessibility-contrast) .bg-rose-500.text-white,
+html:not(.accessibility-contrast) .bg-blue-600.text-white,
+html:not(.accessibility-contrast) .bg-emerald-600.text-white {
+  color: #ffffff !important;
+}
+
+html:not(.accessibility-contrast) main .text-slate-400,
+html:not(.accessibility-contrast) main .text-slate-450,
+html:not(.accessibility-contrast) main .text-slate-500 {
+  color: #7d5c6e !important;
+}
+
+html:not(.accessibility-contrast) main input:not([type="checkbox"]):not([type="radio"]),
+html:not(.accessibility-contrast) main select,
+html:not(.accessibility-contrast) main textarea {
+  color: #2d1624;
+  background-color: #ffffff;
+}
+
+/* Soft rose overrides for legacy dark gradients inside cards */
+html:not(.accessibility-contrast) .from-blue-600\/20,
+html:not(.accessibility-contrast) .from-purple-600\/20,
+html:not(.accessibility-contrast) .from-teal-600\/20,
+html:not(.accessibility-contrast) .from-red-600\/20,
+html:not(.accessibility-contrast) .from-rose-600\/20,
+html:not(.accessibility-contrast) .from-slate-900 {
+  --tw-gradient-from: #fff0f5 var(--tw-gradient-from-position) !important;
+}
+
+html:not(.accessibility-contrast) .to-teal-600\/10,
+html:not(.accessibility-contrast) .to-blue-600\/10,
+html:not(.accessibility-contrast) .to-orange-600\/10,
+html:not(.accessibility-contrast) .to-slate-800 {
+  --tw-gradient-to: #ffffff var(--tw-gradient-to-position) !important;
+}
+
+/* Make tiny custom text classes legible */
+.text-3xs { font-size: 0.7rem; line-height: 1rem; }
+.text-4xs { font-size: 0.65rem; line-height: 0.9rem; }
+.text-2xs { font-size: 0.75rem; line-height: 1.05rem; }
+
+/* ── Alzheimer-Friendly Accessibility Overrides ─────────────────────────── */
 .accessibility-contrast {
   --tw-bg-opacity: 1 !important;
   background-color: #000000 !important;
@@ -130,32 +251,26 @@
 }
 
 .accessibility-contrast body {
-  background-color: #000000 !important;
+  background: #000000 !important;
   color: #ffffff !important;
 }
 
 .accessibility-contrast .glass-card,
-.accessibility-contrast .bg-slate-900,
-.accessibility-contrast .bg-slate-950,
-.accessibility-contrast .bg-slate-950\/20,
-.accessibility-contrast .bg-slate-950\/40,
-.accessibility-contrast .bg-slate-900\/40,
-.accessibility-contrast .bg-slate-900\/50,
-.accessibility-contrast .bg-white\/5 {
+.accessibility-contrast aside,
+.accessibility-contrast header,
+.accessibility-contrast .bg-white {
   background-color: #0d0d0d !important;
   border-color: #ffffff !important;
   border-width: 2px !important;
   box-shadow: none !important;
 }
 
-.accessibility-contrast text,
 .accessibility-contrast span,
 .accessibility-contrast p,
 .accessibility-contrast h1,
 .accessibility-contrast h2,
 .accessibility-contrast h3,
 .accessibility-contrast h4,
-.accessibility-contrast div,
 .accessibility-contrast label,
 .accessibility-contrast input,
 .accessibility-contrast select,
@@ -163,77 +278,13 @@
   color: #ffffff !important;
 }
 
-/* Neon indicators for high visibility */
-.accessibility-contrast .text-blue-400,
-.accessibility-contrast .text-blue-500,
-.accessibility-contrast .text-teal-400,
-.accessibility-contrast .text-emerald-400 {
-  color: #00ffff !important; /* Cyan */
-}
-
-.accessibility-contrast .text-rose-400,
-.accessibility-contrast .text-rose-450,
-.accessibility-contrast .text-rose-455,
-.accessibility-contrast .text-red-400,
-.accessibility-contrast .text-orange-400,
-.accessibility-contrast .text-amber-400 {
-  color: #ffff00 !important; /* Yellow */
-}
-
-.accessibility-contrast .bg-blue-600,
-.accessibility-contrast .bg-rose-600,
-.accessibility-contrast .bg-emerald-600 {
-  background-color: #ffffff !important;
-  color: #000000 !important;
-  border: 3px solid #ffff00 !important;
-  font-weight: 900 !important;
-}
-
 .accessibility-contrast button,
 .accessibility-contrast a.btn-primary,
 .accessibility-contrast a.btn-secondary {
   border: 2px solid #ffffff !important;
-  background-image: none !important;
+  background: #000000 !important;
+  color: #ffff00 !important;
 }
 
-.accessibility-contrast button:hover,
-.accessibility-contrast a.btn-primary:hover {
-  background-color: #ffffff !important;
-  color: #000000 !important;
-}
-
-/* Scalable Text Sizes */
-.text-size-large {
-  font-size: 115% !important;
-}
-
-.text-size-large h1 { font-size: 2.5rem !important; }
-.text-size-large h2 { font-size: 2rem !important; }
-.text-size-large h3 { font-size: 1.5rem !important; }
-.text-size-large p, 
-.text-size-large span, 
-.text-size-large label, 
-.text-size-large input, 
-.text-size-large select, 
-.text-size-large button,
-.text-size-large a {
-  font-size: 1.1rem !important;
-}
-
-.text-size-extra-large {
-  font-size: 130% !important;
-}
-
-.text-size-extra-large h1 { font-size: 3rem !important; }
-.text-size-extra-large h2 { font-size: 2.5rem !important; }
-.text-size-extra-large h3 { font-size: 1.8rem !important; }
-.text-size-extra-large p, 
-.text-size-extra-large span, 
-.text-size-extra-large label, 
-.text-size-extra-large input, 
-.text-size-extra-large select, 
-.text-size-extra-large button,
-.text-size-extra-large a {
-  font-size: 1.25rem !important;
-  font-weight: 700 !important;
-}
+.text-size-large { font-size: 112% !important; }
+.text-size-extra-large { font-size: 124% !important; }

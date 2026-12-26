@@ -1,42 +1,30 @@
 /**
  * APP ROUTES — AppRoutes.jsx
  * ============================
- * Defines all routes in the application using React Router v6.
- *
- * ROUTE STRUCTURE:
- * /                    → redirect to /login
- * /login               → Login page (public)
- * /register            → Register page (public)
- * /dashboard/patient   → Patient dashboard (patient only)
- * /dashboard/caregiver → Caregiver dashboard (caregiver only)
- * /dashboard/doctor    → Doctor dashboard (doctor only)
- * /dashboard/admin     → Admin dashboard (admin only)
- * /profile             → Profile page (any logged-in user)
- * *                    → 404 Not Found
+ * Registers ALL routes across all 12 Sprint modules with proper role guards
+ * and zero dead links.
  */
 
 import { Routes, Route, Navigate } from 'react-router-dom';
 
 // Public pages
-import LoginPage    from '../pages/auth/LoginPage';
+import LoginPage from '../pages/auth/LoginPage';
 import RegisterPage from '../pages/auth/RegisterPage';
 
 // Dashboard pages (role-specific)
-import PatientDashboard   from '../pages/dashboards/PatientDashboard';
+import PatientDashboard from '../pages/dashboards/PatientDashboard';
 import PatientProfilePage from '../pages/dashboards/PatientProfilePage';
-import MedicationsPage    from '../pages/dashboards/MedicationsPage';
-import VitalsPage         from '../pages/dashboards/VitalsPage';
-import CareTeamPage       from '../pages/dashboards/CareTeamPage';
+import MedicationsPage from '../pages/dashboards/MedicationsPage';
+import VitalsPage from '../pages/dashboards/VitalsPage';
+import CareTeamPage from '../pages/dashboards/CareTeamPage';
 import CaregiverDashboard from '../pages/dashboards/CaregiverDashboard';
-import DoctorDashboard    from '../pages/dashboards/DoctorDashboard';
-import AdminDashboard     from '../pages/dashboards/AdminDashboard';
+import DoctorDashboard from '../pages/dashboards/DoctorDashboard';
+import AdminDashboard from '../pages/dashboards/AdminDashboard';
 
-// Shared pages
+// Shared & Sprint 1-12 pages
 import ProfilePage from '../pages/ProfilePage';
 import SettingsPage from '../pages/SettingsPage';
 import RemindersPage from '../pages/dashboards/RemindersPage';
-
-// New Modules 4-6 Pages
 import SmartRemindersPage from '../pages/SmartRemindersPage';
 import AdherenceDashboardPage from '../pages/AdherenceDashboardPage';
 import AdherenceHistoryPage from '../pages/AdherenceHistoryPage';
@@ -50,232 +38,89 @@ import PatientMoodPage from '../pages/PatientMoodPage';
 import EmergencyContactsPage from '../pages/EmergencyContactsPage';
 import ReportsPage from '../pages/ReportsPage';
 
+// Sprint 7, 8, 11 & Doctor Portal pages
+import PrescriptionsPage from '../pages/PrescriptionsPage';
+import MedicationPlansPage from '../pages/MedicationPlansPage';
+import AiInsightsPage from '../pages/AiInsightsPage';
+import SecurityAuditPage from '../pages/SecurityAuditPage';
+import DoctorPatientsPage from '../pages/DoctorPatientsPage';
+
 // Route guard
 import ProtectedRoute from './ProtectedRoute';
 
 const AppRoutes = () => {
   return (
     <Routes>
-      {/* ── Public Routes (no login needed) ─────────────────────────── */}
-      <Route path="/"         element={<Navigate to="/login" replace />} />
-      <Route path="/login"    element={<LoginPage />} />
+      {/* ── Public Routes ──────────────────────────────────────────── */}
+      <Route path="/" element={<Navigate to="/login" replace />} />
+      <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
 
-      {/* ── Protected Routes (login required) ───────────────────────── */}
+      {/* ── Shared Protected Routes ────────────────────────────────── */}
+      <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
+      <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
+      <Route path="/notifications" element={<ProtectedRoute><NotificationCenterPage /></ProtectedRoute>} />
+      <Route path="/security" element={<ProtectedRoute><SecurityAuditPage /></ProtectedRoute>} />
 
-      {/* Profile — any logged-in user */}
+      {/* ── Sprint 7: Prescriptions & Medication Plans ─────────────── */}
       <Route
-        path="/profile"
+        path="/prescriptions"
         element={
-          <ProtectedRoute>
-            <ProfilePage />
+          <ProtectedRoute allowedRoles={['patient', 'caregiver', 'doctor', 'admin']}>
+            <PrescriptionsPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/medication-plans"
+        element={
+          <ProtectedRoute allowedRoles={['patient', 'caregiver', 'doctor']}>
+            <MedicationPlansPage />
           </ProtectedRoute>
         }
       />
 
-      {/* Settings — any logged-in user */}
+      {/* ── Sprint 8: AI Risk & Prediction ─────────────────────────── */}
       <Route
-        path="/settings"
+        path="/ai-insights"
         element={
-          <ProtectedRoute>
-            <SettingsPage />
+          <ProtectedRoute allowedRoles={['patient', 'caregiver', 'doctor']}>
+            <AiInsightsPage />
           </ProtectedRoute>
         }
       />
 
-      {/* Patient Dashboard */}
+      {/* ── Sprint 9: Health Analytics & Reporting ─────────────────── */}
       <Route
-        path="/dashboard/patient"
+        path="/reports"
         element={
-          <ProtectedRoute allowedRoles={['patient']}>
-            <PatientDashboard />
-          </ProtectedRoute>
-        }
-      />
-      
-      {/* Patient Medical Profile */}
-      <Route
-        path="/dashboard/patient/medical-profile"
-        element={
-          <ProtectedRoute allowedRoles={['patient']}>
-            <PatientProfilePage />
+          <ProtectedRoute allowedRoles={['patient', 'caregiver', 'doctor']}>
+            <ReportsPage />
           </ProtectedRoute>
         }
       />
 
-      {/* Patient Medications */}
-      <Route
-        path="/medications"
-        element={
-          <ProtectedRoute allowedRoles={['patient']}>
-            <MedicationsPage />
-          </ProtectedRoute>
-        }
-      />
+      {/* ── Patient Routes (Sprints 1–5) ───────────────────────────── */}
+      <Route path="/dashboard/patient" element={<ProtectedRoute allowedRoles={['patient']}><PatientDashboard /></ProtectedRoute>} />
+      <Route path="/dashboard/patient/medical-profile" element={<ProtectedRoute allowedRoles={['patient']}><PatientProfilePage /></ProtectedRoute>} />
+      <Route path="/medications" element={<ProtectedRoute allowedRoles={['patient']}><MedicationsPage /></ProtectedRoute>} />
+      <Route path="/vitals" element={<ProtectedRoute allowedRoles={['patient']}><VitalsPage /></ProtectedRoute>} />
+      <Route path="/dashboard/patient/care-team" element={<ProtectedRoute allowedRoles={['patient']}><CareTeamPage /></ProtectedRoute>} />
+      <Route path="/reminders" element={<ProtectedRoute allowedRoles={['patient']}><RemindersPage /></ProtectedRoute>} />
+      <Route path="/smart-reminders" element={<ProtectedRoute allowedRoles={['patient']}><SmartRemindersPage /></ProtectedRoute>} />
+      <Route path="/adherence" element={<ProtectedRoute allowedRoles={['patient']}><AdherenceDashboardPage /></ProtectedRoute>} />
+      <Route path="/adherence/history" element={<ProtectedRoute allowedRoles={['patient']}><AdherenceHistoryPage /></ProtectedRoute>} />
+      <Route path="/mood" element={<ProtectedRoute allowedRoles={['patient']}><PatientMoodPage /></ProtectedRoute>} />
 
-      {/* Patient Vitals */}
-      <Route
-        path="/vitals"
-        element={
-          <ProtectedRoute allowedRoles={['patient']}>
-            <VitalsPage />
-          </ProtectedRoute>
-        }
-      />
+      {/* ── Caregiver Routes (Sprint 6) ────────────────────────────── */}
+      <Route path="/dashboard/caregiver" element={<ProtectedRoute allowedRoles={['caregiver']}><CaregiverDashboard /></ProtectedRoute>} />
+      <Route path="/dashboard/caregiver/monitoring" element={<ProtectedRoute allowedRoles={['caregiver']}><CaregiverMonitoringPage /></ProtectedRoute>} />
+      <Route path="/dashboard/caregiver/notes" element={<ProtectedRoute allowedRoles={['caregiver']}><CaregiverNotesPage /></ProtectedRoute>} />
+      <Route path="/dashboard/caregiver/alerts" element={<ProtectedRoute allowedRoles={['caregiver']}><CaregiverAlertsPage /></ProtectedRoute>} />
+      <Route path="/dashboard/caregiver/reports" element={<ProtectedRoute allowedRoles={['caregiver']}><CaregiverReportsPage /></ProtectedRoute>} />
+      <Route path="/dashboard/caregiver/cognitive" element={<ProtectedRoute allowedRoles={['caregiver']}><CognitiveAssessmentPage /></ProtectedRoute>} />
 
-      {/* Patient Care Team */}
-      <Route
-        path="/dashboard/patient/care-team"
-        element={
-          <ProtectedRoute allowedRoles={['patient']}>
-            <CareTeamPage />
-          </ProtectedRoute>
-        }
-      />
-
-      {/* Patient Reminders */}
-      <Route
-        path="/reminders"
-        element={
-          <ProtectedRoute allowedRoles={['patient']}>
-            <RemindersPage />
-          </ProtectedRoute>
-        }
-      />
-
-      {/* Caregiver Dashboard */}
-      <Route
-        path="/dashboard/caregiver"
-        element={
-          <ProtectedRoute allowedRoles={['caregiver']}>
-            <CaregiverDashboard />
-          </ProtectedRoute>
-        }
-      />
-
-      {/* Doctor Dashboard */}
-      <Route
-        path="/dashboard/doctor"
-        element={
-          <ProtectedRoute allowedRoles={['doctor']}>
-            <DoctorDashboard />
-          </ProtectedRoute>
-        }
-      />
-
-      {/* Admin Dashboard */}
-      <Route
-        path="/dashboard/admin"
-        element={
-          <ProtectedRoute allowedRoles={['admin']}>
-            <AdminDashboard />
-          </ProtectedRoute>
-        }
-      />
-
-      {/* ── New Modules 4-6 Pages ───────────────────────────────────── */}
-      
-      {/* Smart Reminders — patient only */}
-      <Route
-        path="/smart-reminders"
-        element={
-          <ProtectedRoute allowedRoles={['patient']}>
-            <SmartRemindersPage />
-          </ProtectedRoute>
-        }
-      />
-
-      {/* Adherence Dashboard — patient only */}
-      <Route
-        path="/adherence"
-        element={
-          <ProtectedRoute allowedRoles={['patient']}>
-            <AdherenceDashboardPage />
-          </ProtectedRoute>
-        }
-      />
-
-      {/* Adherence History — patient only */}
-      <Route
-        path="/adherence/history"
-        element={
-          <ProtectedRoute allowedRoles={['patient']}>
-            <AdherenceHistoryPage />
-          </ProtectedRoute>
-        }
-      />
-
-      {/* Notification Center — any logged-in user */}
-      <Route
-        path="/notifications"
-        element={
-          <ProtectedRoute>
-            <NotificationCenterPage />
-          </ProtectedRoute>
-        }
-      />
-
-      {/* Caregiver Monitoring — caregiver only */}
-      <Route
-        path="/dashboard/caregiver/monitoring"
-        element={
-          <ProtectedRoute allowedRoles={['caregiver']}>
-            <CaregiverMonitoringPage />
-          </ProtectedRoute>
-        }
-      />
-
-      {/* Caregiver Notes — caregiver only */}
-      <Route
-        path="/dashboard/caregiver/notes"
-        element={
-          <ProtectedRoute allowedRoles={['caregiver']}>
-            <CaregiverNotesPage />
-          </ProtectedRoute>
-        }
-      />
-
-      {/* Caregiver Alerts — caregiver only */}
-      <Route
-        path="/dashboard/caregiver/alerts"
-        element={
-          <ProtectedRoute allowedRoles={['caregiver']}>
-            <CaregiverAlertsPage />
-          </ProtectedRoute>
-        }
-      />
-
-      {/* Caregiver Reports — caregiver only */}
-      <Route
-        path="/dashboard/caregiver/reports"
-        element={
-          <ProtectedRoute allowedRoles={['caregiver']}>
-            <CaregiverReportsPage />
-          </ProtectedRoute>
-        }
-      />
-
-      {/* Cognitive Assessment — caregiver only */}
-      <Route
-        path="/dashboard/caregiver/cognitive"
-        element={
-          <ProtectedRoute allowedRoles={['caregiver']}>
-            <CognitiveAssessmentPage />
-          </ProtectedRoute>
-        }
-      />
-
-      {/* Patient Mood — patient only */}
-      <Route
-        path="/mood"
-        element={
-          <ProtectedRoute allowedRoles={['patient']}>
-            <PatientMoodPage />
-          </ProtectedRoute>
-        }
-      />
-
-      {/* Emergency Contacts — patient or caregiver */}
+      {/* ── Shared Patient & Caregiver Routes ──────────────────────── */}
       <Route
         path="/emergency-contacts"
         element={
@@ -285,24 +130,26 @@ const AppRoutes = () => {
         }
       />
 
-      {/* Reports Page — patient or caregiver */}
-      <Route
-        path="/reports"
-        element={
-          <ProtectedRoute allowedRoles={['patient', 'caregiver']}>
-            <ReportsPage />
-          </ProtectedRoute>
-        }
-      />
+      {/* ── Doctor Portal Routes ───────────────────────────────────── */}
+      <Route path="/dashboard/doctor" element={<ProtectedRoute allowedRoles={['doctor']}><DoctorDashboard /></ProtectedRoute>} />
+      <Route path="/doctor/patients" element={<ProtectedRoute allowedRoles={['doctor']}><DoctorPatientsPage /></ProtectedRoute>} />
 
-      {/* 404 — catch all unknown routes */}
+      {/* ── Admin Panel Routes (Sprint 12) ─────────────────────────── */}
+      <Route path="/dashboard/admin" element={<ProtectedRoute allowedRoles={['admin']}><AdminDashboard section="overview" /></ProtectedRoute>} />
+      <Route path="/admin/users" element={<ProtectedRoute allowedRoles={['admin']}><AdminDashboard section="users" /></ProtectedRoute>} />
+      <Route path="/admin/roles" element={<ProtectedRoute allowedRoles={['admin']}><AdminDashboard section="roles" /></ProtectedRoute>} />
+      <Route path="/admin/analytics" element={<ProtectedRoute allowedRoles={['admin']}><AdminDashboard section="analytics" /></ProtectedRoute>} />
+      <Route path="/admin/alerts" element={<ProtectedRoute allowedRoles={['admin']}><AdminDashboard section="alerts" /></ProtectedRoute>} />
+      <Route path="/admin/system" element={<ProtectedRoute allowedRoles={['admin']}><AdminDashboard section="system" /></ProtectedRoute>} />
+
+      {/* ── 404 Catch-All ──────────────────────────────────────────── */}
       <Route
         path="*"
         element={
-          <div className="min-h-screen flex items-center justify-center bg-slate-950">
-            <div className="text-center">
-              <h1 className="text-8xl font-bold gradient-text mb-4">404</h1>
-              <p className="text-white/50 mb-6">Page not found</p>
+          <div className="min-h-screen flex items-center justify-center bg-blush-50">
+            <div className="text-center glass-card p-10">
+              <h1 className="text-7xl font-bold gradient-text mb-3">404</h1>
+              <p className="text-ink-muted mb-6">Page not found</p>
               <a href="/login" className="btn-primary inline-block">Go Home</a>
             </div>
           </div>

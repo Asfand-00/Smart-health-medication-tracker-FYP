@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { FiTrendingUp, FiActivity, FiLayers, FiAlertTriangle, FiBookOpen, FiShare2, FiHeart } from 'react-icons/fi';
 import DashboardLayout from '../components/layout/DashboardLayout';
+import { getNavItemsByRole } from '../config/navItems';
+import { doctorService } from '../api/doctor.service';
 import { reportsService } from '../api/reports.service';
 import { caregiverDashboardService } from '../api/caregiverDashboard.service';
 import { useAuth } from '../context/AuthContext';
@@ -12,6 +14,8 @@ import toast from 'react-hot-toast';
 export default function ReportsPage() {
   const { user } = useAuth();
   const isCaregiver = user?.role === 'caregiver';
+  const isDoctor = user?.role === 'doctor';
+  const isSupervisor = isCaregiver || isDoctor;
 
   const [patients, setPatients] = useState([]);
   const [selectedPatientId, setSelectedPatientId] = useState('');
@@ -20,13 +24,13 @@ export default function ReportsPage() {
   const [riskData, setRiskData] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // Fetch overview if caregiver
+  // Fetch overview if caregiver or doctor
   const fetchPatients = async () => {
     try {
-      const res = await caregiverDashboardService.getOverview();
+      const res = isDoctor ? await doctorService.getPatients() : await caregiverDashboardService.getOverview();
       if (res.success) {
-        setPatients(res.data);
-        if (res.data.length > 0) {
+        setPatients(res.data || []);
+        if (res.data?.length > 0) {
           setSelectedPatientId(res.data[0].patientId);
         }
       }
@@ -64,12 +68,12 @@ export default function ReportsPage() {
   };
 
   useEffect(() => {
-    if (isCaregiver) {
+    if (isSupervisor) {
       fetchPatients();
-    } else if (user?._id) {
-      setSelectedPatientId(user._id);
+    } else if (user?._id || user?.id) {
+      setSelectedPatientId(user._id || user.id);
     }
-  }, [isCaregiver, user]);
+  }, [isSupervisor, user]);
 
   useEffect(() => {
     if (selectedPatientId) {
@@ -77,34 +81,12 @@ export default function ReportsPage() {
     }
   }, [selectedPatientId]);
 
-  const patientNav = [
-    { to: '/dashboard/patient',                  icon: '🏠',       label: 'Dashboard' },
-    { to: '/dashboard/patient/medical-profile',  icon: '❤️',      label: 'Medical Profile' },
-    { to: '/medications',                        icon: '💊',       label: 'Medications' },
-    { to: '/vitals',                             icon: '🩺',       label: 'Health Vitals' },
-    { to: '/dashboard/patient/care-team',        icon: '👥',       label: 'Care Team' },
-    { to: '/smart-reminders',                    icon: '🔔',       label: 'Smart Reminders' },
-    { to: '/adherence',                          icon: '📈',       label: 'Adherence' },
-    { to: '/mood',                               icon: '😊',       label: 'Mood Check' },
-    { to: '/emergency-contacts',                 icon: '🚨',       label: 'Emergency Contacts' },
-    { to: '/reports',                            icon: '📊',       label: 'Reports Hub' }
-  ];
-
-  const caregiverNav = [
-    { to: '/dashboard/caregiver',                icon: '🏠',       label: 'Overview' },
-    { to: '/dashboard/caregiver/monitoring',     icon: '👁️',       label: 'Monitoring' },
-    { to: '/dashboard/caregiver/notes',          icon: '📝',       label: 'Notes Log' },
-    { to: '/dashboard/caregiver/alerts',         icon: '🚨',       label: 'Alerts Hub' },
-    { to: '/dashboard/caregiver/reports',        icon: '📊',       label: 'Reports & Risk' },
-    { to: '/dashboard/caregiver/cognitive',      icon: '🧠',       label: 'Cognitive Status' }
-  ];
-
-  const currentPatientName = isCaregiver && patients.find(p => p.patientId === selectedPatientId)
+  const currentPatientName = isSupervisor && patients.find(p => p.patientId === selectedPatientId)
     ? `${patients.find(p => p.patientId === selectedPatientId).firstName} ${patients.find(p => p.patientId === selectedPatientId).lastName}`
     : 'Your';
 
   return (
-    <DashboardLayout navItems={isCaregiver ? caregiverNav : patientNav} title="📊 Clinical Reports & Analytics">
+    <DashboardLayout navItems={getNavItemsByRole(user?.role)} title="Health Reports & Analytics">
       <div className="max-w-6xl mx-auto flex flex-col gap-6 select-none">
         
         {/* Top Header/Action Card */}
@@ -122,8 +104,8 @@ export default function ReportsPage() {
           </div>
         </div>
 
-        {/* Patient Selection bar (Caregiver view) */}
-        {isCaregiver && patients.length > 0 && (
+        {/* Patient Selection bar (Caregiver/Doctor view) */}
+        {isSupervisor && patients.length > 0 && (
           <div className="bg-slate-900 border border-slate-800 rounded-3xl p-5 flex flex-wrap items-center gap-4">
             <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Active Patient:</span>
             <div className="flex gap-2">

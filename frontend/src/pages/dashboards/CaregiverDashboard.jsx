@@ -11,6 +11,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { FiHome, FiUsers, FiBell, FiCheckSquare, FiHeart, FiClock, FiCheck, FiX, FiActivity, FiPlus, FiZap, FiEdit2, FiTrash2, FiCalendar } from 'react-icons/fi';
 import DashboardLayout from '../../components/layout/DashboardLayout';
+import { CAREGIVER_NAV as NAV_ITEMS } from '../../config/navItems';
 import Button from '../../components/ui/Button';
 import Input from '../../components/ui/Input';
 import { useAuth } from '../../context/AuthContext';
@@ -19,15 +20,7 @@ import { reminderService } from '../../api/reminder.service';
 import { useSocket } from '../../context/SocketContext';
 import toast from 'react-hot-toast';
 
-const NAV_ITEMS = [
-  { to: '/dashboard/caregiver',                icon: FiHome,        label: 'Overview' },
-  { to: '/dashboard/caregiver/monitoring',     icon: FiActivity,    label: 'Monitoring' },
-  { to: '/dashboard/caregiver/notes',          icon: FiEdit2,       label: 'Notes Log' },
-  { to: '/dashboard/caregiver/alerts',         icon: FiBell,        label: 'Alerts Hub' },
-  { to: '/dashboard/caregiver/reports',        icon: FiCheckSquare, label: 'Reports & Risk' },
-  { to: '/dashboard/caregiver/cognitive',      icon: FiZap,         label: 'Cognitive Status' },
-  { to: '/emergency-contacts',                 icon: FiHeart,       label: 'Emergency Support' }
-];
+
 
 const TIME_PERIODS = ["Morning", "Afternoon", "Evening", "Night"];
 

@@ -1,26 +1,35 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  // Tell Tailwind which files to scan for class names
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
     extend: {
-      // Custom color palette for the medical app
       colors: {
         primary: {
-          50:  '#eff6ff',
-          100: '#dbeafe',
-          200: '#bfdbfe',
-          300: '#93c5fd',
-          400: '#60a5fa',
-          500: '#3b82f6',
-          600: '#2563eb',
-          700: '#1d4ed8',
-          800: '#1e40af',
-          900: '#1e3a8a',
-          950: '#172554',
+          50:  '#fff1f5',
+          100: '#ffe4ec',
+          200: '#fecdd9',
+          300: '#fda4bc',
+          400: '#fb7199',
+          500: '#f43f74',
+          600: '#e11d5c',
+          700: '#be1249',
+          800: '#9f1240',
+          900: '#88133a',
+          950: '#4c051c',
+        },
+        blush: {
+          50:  '#fff7f9',
+          100: '#ffedf2',
+          200: '#ffdbe5',
+          300: '#ffc0d2',
+        },
+        ink: {
+          DEFAULT: '#2d1624',
+          soft:    '#5c3d4e',
+          muted:   '#8f6d80',
         },
         teal: {
           400: '#2dd4bf',
@@ -32,14 +41,12 @@ export default {
           900: '#020617',
         }
       },
-      // Custom fonts
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
       },
-      // Custom animations
       animation: {
-        'fade-in': 'fadeIn 0.5s ease-in-out',
-        'slide-up': 'slideUp 0.4s ease-out',
+        'fade-in': 'fadeIn 0.4s ease-in-out',
+        'slide-up': 'slideUp 0.35s ease-out',
         'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
       },
       keyframes: {
@@ -48,11 +55,10 @@ export default {
           '100%': { opacity: '1' },
         },
         slideUp: {
-          '0%': { opacity: '0', transform: 'translateY(20px)' },
+          '0%': { opacity: '0', transform: 'translateY(16px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
       },
-      // Backdrop blur for glassmorphism
       backdropBlur: {
         xs: '2px',
       },

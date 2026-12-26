@@ -9,6 +9,7 @@ import { useState } from 'react';
 import { FiUser, FiMail, FiPhone, FiSave, FiEdit2 } from 'react-icons/fi';
 import { useAuth } from '../context/AuthContext';
 import DashboardLayout from '../components/layout/DashboardLayout';
+import { getNavItemsByRole as getNavItems } from '../config/navItems';
 import Input from '../components/ui/Input';
 import Button from '../components/ui/Button';
 import api from '../api/axios';
@@ -16,24 +17,7 @@ import toast from 'react-hot-toast';
 
 import { FiHome, FiPlusCircle, FiCalendar, FiHeart, FiTrendingUp, FiBell, FiActivity, FiUsers } from 'react-icons/fi';
 
-// Helper to get role-specific nav items so the sidebar doesn't disappear
-const getNavItems = (role) => {
-  if (role === 'patient') {
-    return [
-      { to: '/dashboard/patient',                  icon: FiHome,       label: 'Dashboard' },
-      { to: '/dashboard/patient/medical-profile',  icon: FiHeart,      label: 'Medical Profile' },
-      { to: '/medications',                        icon: FiPlusCircle, label: 'Medications' },
-      { to: '/vitals',                             icon: FiActivity,   label: 'Health Vitals' },
-      { to: '/dashboard/patient/care-team',        icon: FiUsers,      label: 'Care Team' },
-      { to: '/schedule',                           icon: FiCalendar,   label: 'Schedule' },
-      { to: '/reminders',                          icon: FiBell,       label: 'Reminders' },
-      { to: '/progress',                           icon: FiTrendingUp, label: 'Progress' },
-    ];
-  }
-  return [
-    { to: `/dashboard/${role}`, icon: FiHome, label: 'Dashboard' }
-  ];
-};
+
 
 const ROLE_COLORS = {
   patient:   'bg-blue-500/20 text-blue-300 border-blue-500/30',

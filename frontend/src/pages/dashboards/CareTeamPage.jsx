@@ -1,47 +1,50 @@
 /**
  * CARE TEAM PAGE — CareTeamPage.jsx
  * =====================================
- * Allows patients to view available caregivers, send requests, and manage their care team.
+ * Allows patients to manage BOTH Caregivers AND Doctors in one place.
  */
 
 import { useState, useEffect } from 'react';
-import { FiHome, FiHeart, FiPlusCircle, FiActivity, FiUsers, FiCalendar, FiBell, FiTrendingUp, FiTrash2, FiUserPlus, FiClock } from 'react-icons/fi';
+import { FiUserPlus, FiClock, FiCheck, FiUsers } from 'react-icons/fi';
 import DashboardLayout from '../../components/layout/DashboardLayout';
+import { PATIENT_NAV } from '../../config/navItems';
 import Button from '../../components/ui/Button';
 import { caregiverService } from '../../api/caregiver.service';
+import { doctorService } from '../../api/doctor.service';
 import toast from 'react-hot-toast';
-
-const NAV_ITEMS = [
-  { to: '/dashboard/patient',                  icon: FiHome,       label: 'Dashboard' },
-  { to: '/dashboard/patient/medical-profile',  icon: FiHeart,      label: 'Medical Profile' },
-  { to: '/medications',                        icon: FiPlusCircle, label: 'Medications' },
-  { to: '/vitals',                             icon: FiActivity,   label: 'Health Vitals' },
-  { to: '/dashboard/patient/care-team',        icon: FiUsers,      label: 'Care Team' },
-  { to: '/schedule',                           icon: FiCalendar,   label: 'Schedule' },
-  { to: '/reminders',                          icon: FiBell,       label: 'Reminders' },
-  { to: '/progress',                           icon: FiTrendingUp, label: 'Progress' },
-];
 
 const CareTeamPage = () => {
   const [team, setTeam] = useState([]);
   const [availableCaregivers, setAvailableCaregivers] = useState([]);
   const [sentRequests, setSentRequests] = useState([]);
+
+  const [myDoctors, setMyDoctors] = useState([]);
+  const [availableDoctors, setAvailableDoctors] = useState([]);
+  const [doctorRequests, setDoctorRequests] = useState([]);
+
   const [isFetching, setIsFetching] = useState(true);
+  const [tab, setTab] = useState('caregivers');
   const [isAdding, setIsAdding] = useState(false);
   const [isRequesting, setIsRequesting] = useState(null);
 
   const fetchData = async () => {
     setIsFetching(true);
     try {
-      const [teamRes, availableRes, requestsRes] = await Promise.all([
+      const [teamRes, availRes, reqRes, myDocRes, availDocRes, docReqRes] = await Promise.allSettled([
         caregiverService.getMyTeam(),
         caregiverService.getAvailableCaregivers(),
-        caregiverService.getPatientRequests()
+        caregiverService.getPatientRequests(),
+        doctorService.getMyDoctors(),
+        doctorService.getAvailableDoctors(),
+        doctorService.getMyDoctorRequests(),
       ]);
-      setTeam(teamRes.data || []);
-      setAvailableCaregivers(availableRes.data || []);
-      setSentRequests(requestsRes.data || []);
-    } catch (error) {
+      if (teamRes.status === 'fulfilled') setTeam(teamRes.value.data || []);
+      if (availRes.status === 'fulfilled') setAvailableCaregivers(availRes.value.data || []);
+      if (reqRes.status === 'fulfilled') setSentRequests(reqRes.value.data || []);
+      if (myDocRes.status === 'fulfilled') setMyDoctors(myDocRes.value.data || []);
+      if (availDocRes.status === 'fulfilled') setAvailableDoctors(availDocRes.value.data || []);
+      if (docReqRes.status === 'fulfilled') setDoctorRequests(docReqRes.value.data || []);
+    } catch {
       toast.error('Failed to load care team data');
     } finally {
       setIsFetching(false);
@@ -52,12 +55,12 @@ const CareTeamPage = () => {
     fetchData();
   }, []);
 
-  const handleRequest = async (caregiverId) => {
+  const handleRequestCaregiver = async (caregiverId) => {
     setIsRequesting(caregiverId);
     try {
       await caregiverService.requestCaregiver(caregiverId);
-      toast.success('Request sent successfully!');
-      fetchData(); // Refresh the list
+      toast.success('Caregiver request sent!');
+      fetchData();
     } catch (error) {
       toast.error(error.response?.data?.message || 'Failed to send request');
     } finally {
@@ -65,77 +68,101 @@ const CareTeamPage = () => {
     }
   };
 
-  const getRequestStatus = (caregiverId) => {
-    const request = sentRequests.find(req => req.caregiverId?._id === caregiverId);
-    if (!request) return null;
-    return request.status;
+  const handleRequestDoctor = async (doctorId) => {
+    setIsRequesting(doctorId);
+    try {
+      await doctorService.requestDoctor(doctorId, 'Please supervise my medication plan.');
+      toast.success('Doctor request sent!');
+      fetchData();
+    } catch (error) {
+      toast.error(error.response?.data?.message || 'Failed to send request');
+    } finally {
+      setIsRequesting(null);
+    }
   };
 
-  return (
-    <DashboardLayout navItems={NAV_ITEMS} title="My Care Team">
-      <div className="max-w-4xl mx-auto space-y-6">
+  const getCgStatus = (id) => sentRequests.find((r) => r.caregiverId?._id === id)?.status || null;
+  const getDocStatus = (id) => doctorRequests.find((r) => r.doctorId?._id === id)?.status || null;
 
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 glass-card p-6">
+  return (
+    <DashboardLayout navItems={PATIENT_NAV} title="My Care Team">
+      <div className="max-w-5xl mx-auto space-y-6">
+        <div className="glass-card p-6 bg-gradient-to-r from-rose-50 via-white to-pink-50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-bold text-white">Your Caregivers</h2>
-            <p className="text-white/50 text-sm">Manage the people who can view and manage your health records.</p>
+            <h2 className="text-2xl font-bold text-ink flex items-center gap-2">
+              <FiUsers className="text-rose-500" /> Your Care Team
+            </h2>
+            <p className="text-ink-muted text-sm mt-1">
+              Connect with caregivers and doctors who monitor your adherence and verify prescriptions.
+            </p>
           </div>
-          <Button onClick={() => setIsAdding(!isAdding)} className="flex items-center gap-2" variant={isAdding ? "secondary" : "primary"}>
-            <FiUserPlus className="w-5 h-5" /> {isAdding ? 'View My Team' : 'Find Caregiver'}
+          <Button onClick={() => setIsAdding(!isAdding)} variant={isAdding ? 'secondary' : 'primary'}>
+            <FiUserPlus className="w-4 h-4" /> {isAdding ? 'View My Team' : tab === 'doctors' ? 'Find Doctor' : 'Find Caregiver'}
           </Button>
+        </div>
+
+        <div className="flex gap-2">
+          <button
+            onClick={() => { setTab('caregivers'); setIsAdding(false); }}
+            className={`px-4 py-2 rounded-xl text-sm font-semibold border transition ${
+              tab === 'caregivers' ? 'bg-rose-500 text-white border-rose-500' : 'bg-white text-ink-soft border-rose-100'
+            }`}
+          >
+            Caregivers ({team.length})
+          </button>
+          <button
+            onClick={() => { setTab('doctors'); setIsAdding(false); }}
+            className={`px-4 py-2 rounded-xl text-sm font-semibold border transition ${
+              tab === 'doctors' ? 'bg-rose-500 text-white border-rose-500' : 'bg-white text-ink-soft border-rose-100'
+            }`}
+          >
+            Doctors ({myDoctors.length})
+          </button>
         </div>
 
         {isFetching ? (
           <div className="flex justify-center p-12">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-400"></div>
+            <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-rose-500" />
           </div>
-        ) : isAdding ? (
-          /* Available Caregivers List */
-          <div className="glass-card p-6 bg-gradient-to-r from-purple-900/30 to-blue-900/20">
-            <h3 className="text-lg font-semibold text-white mb-4">Available Caregivers</h3>
-            {availableCaregivers.length === 0 ? (
-              <p className="text-white/50 text-sm">No caregivers available at the moment.</p>
+        ) : tab === 'caregivers' ? (
+          <div className="glass-card p-6">
+            <h3 className="text-lg font-bold text-ink mb-4">
+              {isAdding ? 'Available Caregivers' : 'My Assigned Caregivers'}
+            </h3>
+            {(isAdding ? availableCaregivers : team).length === 0 ? (
+              <p className="text-ink-muted text-sm">
+                {isAdding ? 'No caregivers available right now.' : 'No caregivers assigned yet. Click "Find Caregiver" to connect.'}
+              </p>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {availableCaregivers.map((caregiver) => {
-                  const status = getRequestStatus(caregiver._id);
-                  const isAssigned = team.some(t => t._id === caregiver._id);
-
+                {(isAdding ? availableCaregivers : team).map((c) => {
+                  const assigned = team.some((t) => t._id === c._id);
+                  const status = getCgStatus(c._id);
                   return (
-                    <div key={caregiver._id} className="glass-card p-5 relative hover:bg-white/[0.03] transition-colors group flex flex-col gap-4">
-                      <div className="flex items-center gap-4">
-                        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500/20 to-blue-500/20 text-purple-300 flex items-center justify-center font-bold text-lg flex-shrink-0">
-                          {caregiver.firstName?.[0]}{caregiver.lastName?.[0]}
+                    <div key={c._id} className="bg-blush-50 border border-rose-100 rounded-2xl p-5 flex flex-col gap-3">
+                      <div className="flex items-center gap-3">
+                        <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-rose-500 to-pink-400 text-white flex items-center justify-center font-bold">
+                          {c.firstName?.[0]}{c.lastName?.[0]}
                         </div>
-                        <div className="flex-1 min-w-0">
-                          <h4 className="text-lg font-semibold text-white leading-tight truncate">
-                            {caregiver.firstName} {caregiver.lastName}
-                          </h4>
-                          <p className="text-white/50 text-sm truncate">{caregiver.email}</p>
+                        <div className="min-w-0">
+                          <h4 className="font-bold text-ink truncate">{c.firstName} {c.lastName}</h4>
+                          <p className="text-xs text-ink-muted truncate">{c.email}</p>
                         </div>
                       </div>
-                      
-                      {isAssigned ? (
-                        <div className="text-green-400 text-sm flex items-center gap-2 justify-center py-2 bg-green-500/10 rounded-lg">
-                          <FiUsers /> Already in Team
-                        </div>
-                      ) : status === 'pending' ? (
-                        <div className="text-yellow-400 text-sm flex items-center gap-2 justify-center py-2 bg-yellow-500/10 rounded-lg">
-                          <FiClock /> Request Pending
-                        </div>
-                      ) : status === 'declined' ? (
-                        <div className="text-red-400 text-sm flex items-center gap-2 justify-center py-2 bg-red-500/10 rounded-lg">
-                          Request Declined
-                        </div>
-                      ) : (
-                        <Button 
-                          onClick={() => handleRequest(caregiver._id)}
-                          isLoading={isRequesting === caregiver._id}
-                          className="w-full"
-                        >
-                          Send Request
-                        </Button>
+                      {isAdding && (
+                        assigned ? (
+                          <div className="text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl py-2 text-xs font-semibold flex items-center justify-center gap-1">
+                            <FiCheck /> Assigned
+                          </div>
+                        ) : status === 'pending' ? (
+                          <div className="text-amber-700 bg-amber-50 border border-amber-200 rounded-xl py-2 text-xs font-semibold flex items-center justify-center gap-1">
+                            <FiClock /> Pending
+                          </div>
+                        ) : (
+                          <Button onClick={() => handleRequestCaregiver(c._id)} isLoading={isRequesting === c._id}>
+                            Send Request
+                          </Button>
+                        )
                       )}
                     </div>
                   );
@@ -144,41 +171,53 @@ const CareTeamPage = () => {
             )}
           </div>
         ) : (
-          /* My Team List */
-          <>
-            {team.length === 0 ? (
-              <div className="glass-card p-12 text-center border-dashed border-white/20">
-                <div className="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <FiUsers className="w-8 h-8 text-white/30" />
-                </div>
-                <h3 className="text-lg font-medium text-white mb-1">No Caregivers Assigned</h3>
-                <p className="text-white/40 text-sm max-w-md mx-auto">
-                  You haven't assigned anyone to your care team yet. Finding a caregiver allows them to monitor your medications and vitals.
-                </p>
-              </div>
+          <div className="glass-card p-6">
+            <h3 className="text-lg font-bold text-ink mb-4">
+              {isAdding ? 'Available Doctors' : 'My Assigned Doctors'}
+            </h3>
+            {(isAdding ? availableDoctors : myDoctors).length === 0 ? (
+              <p className="text-ink-muted text-sm">
+                {isAdding ? 'No doctors available right now.' : 'No doctors assigned yet. Click "Find Doctor" to connect.'}
+              </p>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {team.map((caregiver) => (
-                  <div key={caregiver._id} className="glass-card p-5 relative hover:bg-white/[0.03] transition-colors group flex items-center gap-4 border-green-500/20">
-                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500/20 to-teal-500/20 text-green-300 flex items-center justify-center font-bold text-lg flex-shrink-0">
-                      {caregiver.firstName?.[0]}{caregiver.lastName?.[0]}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <h4 className="text-lg font-semibold text-white leading-tight truncate">
-                        {caregiver.firstName} {caregiver.lastName}
-                      </h4>
-                      <p className="text-white/50 text-sm truncate">{caregiver.email}</p>
-                      {caregiver.phone && (
-                        <p className="text-white/40 text-xs mt-1">{caregiver.phone}</p>
+                {(isAdding ? availableDoctors : myDoctors).map((d) => {
+                  const assigned = myDoctors.some((t) => t._id === d._id);
+                  const status = getDocStatus(d._id);
+                  return (
+                    <div key={d._id} className="bg-blush-50 border border-rose-100 rounded-2xl p-5 flex flex-col gap-3">
+                      <div className="flex items-center gap-3">
+                        <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-pink-500 to-rose-400 text-white flex items-center justify-center font-bold">
+                          Dr
+                        </div>
+                        <div className="min-w-0">
+                          <h4 className="font-bold text-ink truncate">Dr. {d.firstName} {d.lastName}</h4>
+                          <p className="text-xs text-rose-600 font-medium truncate">{d.speciality || 'General Physician'}</p>
+                          <p className="text-xs text-ink-muted truncate">{d.email}</p>
+                        </div>
+                      </div>
+                      {isAdding && (
+                        assigned ? (
+                          <div className="text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl py-2 text-xs font-semibold flex items-center justify-center gap-1">
+                            <FiCheck /> Assigned
+                          </div>
+                        ) : status === 'pending' ? (
+                          <div className="text-amber-700 bg-amber-50 border border-amber-200 rounded-xl py-2 text-xs font-semibold flex items-center justify-center gap-1">
+                            <FiClock /> Pending
+                          </div>
+                        ) : (
+                          <Button onClick={() => handleRequestDoctor(d._id)} isLoading={isRequesting === d._id}>
+                            Request Supervision
+                          </Button>
+                        )
                       )}
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             )}
-          </>
+          </div>
         )}
-
       </div>
     </DashboardLayout>
   );
