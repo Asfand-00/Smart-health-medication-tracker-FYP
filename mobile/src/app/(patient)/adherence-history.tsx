@@ -124,7 +124,7 @@ export default function AdherenceHistoryScreen() {
           <EmptyState icon="search-outline" title="No logs matched your current filters." />
         )
       }
-      ListFooterComponent={logs.isFetchingNextPage ? <ActivityIndicator color={colors.primary} /> : null}
+      ListFooterComponent={logs.isFetchingNextPage ? <ActivityIndicator color={colors.primary} /> : undefined}
       renderItem={({ item }) => (
         <Card>
           <View style={styles.head}>

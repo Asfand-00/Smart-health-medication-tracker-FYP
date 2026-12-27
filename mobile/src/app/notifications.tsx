@@ -139,7 +139,7 @@ export default function NotificationsScreen() {
       ListEmptyComponent={
         list.isPending ? <LoadingState /> : list.isError ? <ErrorState error={list.error} onRetry={list.refetch} /> : <EmptyState icon="notifications-off-outline" title="No notifications match your current selection." />
       }
-      ListFooterComponent={list.isFetchingNextPage ? <ActivityIndicator color={colors.primary} /> : null}
+      ListFooterComponent={list.isFetchingNextPage ? <ActivityIndicator color={colors.primary} /> : undefined}
       renderItem={({ item: n }) => {
         const accent = n.priority === 'critical' ? colors.danger : n.priority === 'high' ? colors.orange : n.isRead ? undefined : colors.primary;
         const target = targetFor(n);

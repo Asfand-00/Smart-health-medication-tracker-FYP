@@ -116,7 +116,7 @@ export default function AdminUsers() {
           </View>
         }
         ListEmptyComponent={list.isPending ? <LoadingState /> : list.isError ? <ErrorState error={list.error} onRetry={list.refetch} /> : <EmptyState icon="search-outline" title="No users found." />}
-        ListFooterComponent={list.isFetchingNextPage ? <ActivityIndicator color={colors.primary} /> : null}
+        ListFooterComponent={list.isFetchingNextPage ? <ActivityIndicator color={colors.primary} /> : undefined}
         renderItem={({ item: u }) => {
           const self = u._id === me._id;
           return (

@@ -38,7 +38,7 @@ export default function ActivityScreen() {
       }}
       ListHeaderComponent={<AppText tone="muted">Every sign-in and change made with your account, newest first. If you see something you do not recognise, change your password and sign out everywhere.</AppText>}
       ListEmptyComponent={list.isPending ? <LoadingState /> : list.isError ? <ErrorState error={list.error} onRetry={list.refetch} /> : <EmptyState icon="list-outline" title="No activity recorded yet" />}
-      ListFooterComponent={list.isFetchingNextPage ? <ActivityIndicator color={colors.primary} /> : null}
+      ListFooterComponent={list.isFetchingNextPage ? <ActivityIndicator color={colors.primary} /> : undefined}
       renderItem={({ item }) => {
         const color = item.status === 'success' ? colors.success : item.status === 'denied' ? colors.warning : colors.danger;
         return (

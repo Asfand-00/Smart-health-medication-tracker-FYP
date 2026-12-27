@@ -77,7 +77,7 @@ export default function AdminAudit() {
         </View>
       }
       ListEmptyComponent={list.isPending ? <LoadingState /> : list.isError ? <ErrorState error={list.error} onRetry={list.refetch} /> : <EmptyState icon="list-outline" title="No audit entries match" />}
-      ListFooterComponent={list.isFetchingNextPage ? <ActivityIndicator color={colors.primary} /> : null}
+      ListFooterComponent={list.isFetchingNextPage ? <ActivityIndicator color={colors.primary} /> : undefined}
       renderItem={({ item }) => {
         const color = item.status === 'success' ? colors.success : item.status === 'denied' ? colors.warning : colors.danger;
         return (

@@ -51,7 +51,7 @@ export function TabsLayout({ tabs }: { tabs: TabDef[] }) {
             title: t.title,
             headerTitle: t.headerTitle ?? t.title,
             tabBarAccessibilityLabel: t.title,
-            tabBarIcon: ({ color, size }) => <Ionicons name={t.icon} color={color} size={size} />,
+            tabBarIcon: ({ color, size }) => <Ionicons name={t.icon} color={typeof color === 'string' ? color : undefined} size={size} />,
           }}
         />
       ))}

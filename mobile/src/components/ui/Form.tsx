@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker';
-import { forwardRef, useState } from 'react';
+import { ComponentRef, forwardRef, useState } from 'react';
 import {
   Platform,
   Pressable,
@@ -46,7 +46,7 @@ export interface TextFieldProps extends TextInputProps {
   hint?: string;
 }
 
-export const TextField = forwardRef<TextInput, TextFieldProps>(function TextField(
+export const TextField = forwardRef<ComponentRef<typeof TextInput>, TextFieldProps>(function TextField(
   { label, error, icon, required, hint, secureTextEntry, multiline, editable = true, style, ...rest },
   ref,
 ) {
