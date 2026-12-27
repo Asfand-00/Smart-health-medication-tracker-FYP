@@ -54,6 +54,11 @@ const systemConfigSchema = new mongoose.Schema(
       maxFileSizeMb: { type: Number, default: 10, min: 1, max: 25 },
       requireDoctorVerification: { type: Boolean, default: true },
     },
+    vapid: {
+      publicKey: { type: String, default: "" },
+      privateKey: { type: String, default: "" },
+      subject: { type: String, default: "mailto:alerts@medtracker.com" },
+    },
     updatedBy: { type: mongoose.Schema.Types.ObjectId, ref: "User", default: null },
   },
   { timestamps: true }

@@ -58,6 +58,14 @@ const registerToken = async () => {
   try {
     if (Platform.OS === 'android') {
       await Notifications.setNotificationChannelAsync('reminders', { name: 'Medication reminders', importance: Notifications.AndroidImportance.MAX, sound: 'default', vibrationPattern: [0, 250, 250, 250] });
+      await Notifications.setNotificationChannelAsync('medtracker-watch', {
+        name: 'Watch & Mibro Lite Alerts',
+        importance: Notifications.AndroidImportance.MAX,
+        sound: 'default',
+        vibrationPattern: [0, 280, 120, 280, 120, 280],
+        enableVibrate: true,
+        lockscreenVisibility: Notifications.AndroidNotificationVisibility.PUBLIC,
+      });
     }
     if (!Device.isDevice) {
       state.lastError = 'Remote push needs a physical device; local reminders still work.';
@@ -95,12 +103,12 @@ const scheduleLocalReminders = async (reminders: Reminder[], leadMinutes: number
       const med = r.medicationId && typeof r.medicationId === 'object' ? r.medicationId : null;
       await Notifications.scheduleNotificationAsync({
         content: {
-          title: `💊 ${timeOfDayOf(r)} medication`,
-          body: med ? `Time to take ${med.medicineName} (${med.dosage}). Open the app to confirm.` : r.message,
+          title: `💊 Dose Due • ${timeOfDayOf(r)}`,
+          body: med ? `${med.medicineName} ${med.dosage} — Take now & confirm.` : r.message,
           sound: 'default',
           data: { reminderId: r._id, type: 'reminder', screen: '/today' },
         },
-        trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: new Date(at), channelId: 'reminders' },
+        trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: new Date(at), channelId: 'medtracker-watch' },
       });
     }
   } catch (e) {

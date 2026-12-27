@@ -53,6 +53,13 @@ const notificationSettingsSchema = new mongoose.Schema(
     // Minutes before the scheduled time to pre-notify (0 = at the time)
     reminderLeadMinutes: { type: Number, default: 0, min: 0, max: 120 },
     voiceAlerts: { type: Boolean, default: true },
+    pushTemplate: {
+      type: String,
+      enum: ["watch_compact", "standard", "caregiver_urgent", "elderly_friendly", "clinical"],
+      default: "watch_compact",
+    },
+    watchMode: { type: Boolean, default: true },
+    vibrationEnabled: { type: Boolean, default: true },
     smsPhone: { type: String, trim: true, default: "" },
     dailySummaryEmail: { type: Boolean, default: false },
   },

@@ -16,3 +16,8 @@ EMAIL_PORT=587
 EMAIL_USER=asfandullah7@gmail.com
 EMAIL_PASS=waye rexg ivye ewvr
 EMAIL_FROM="Smart Medical Health Tracker <asfandullah7@gmail.com>"
+
+# ── WEB PUSH (VAPID) KEYS FOR PHONE & MIBRO LITE WATCH ALERTS ─────────────
+VAPID_PUBLIC_KEY=BPP9ZzynH5ezbR338SaKGcgF-JnS9fQ-OzitVrc_GQS36MS75z6Qe8gVgH0xPBAoZ2IlI0i-CH2g4ljgTnIDDTY
+VAPID_PRIVATE_KEY=365AEClEj5gA-srrCp_ODlIOYzNBEOSupFDPfgc_2tM
+VAPID_SUBJECT=mailto:alerts@medtracker.com

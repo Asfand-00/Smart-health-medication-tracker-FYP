@@ -1,0 +1,18 @@
+{
+  "name": "Smart Medication Health Tracker",
+  "short_name": "MedTracker",
+  "description": "Smart medication reminders, AI adherence alerts, and Mibro Lite smartwatch notifications.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fff8fa",
+  "theme_color": "#f43f74",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon-192.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -18,7 +18,8 @@ const PushToken = require("./pushToken.model");
 const User = require("../user/user.model");
 const SystemConfig = require("../admin/systemConfig.model");
 const { sendEmail } = require("../../utils/email");
-const { sendPush } = require("../../utils/push");
+const { sendPush, getVapidPublicKey } = require("../../utils/push");
+const { getTemplatesWithPreviews } = require("./notificationTemplates");
 const { sendSms } = require("../../utils/sms");
 
 const emailHtml = (title, message) => {
@@ -105,7 +106,18 @@ const createNotification = async ({
     else if (quiet) deliveries.push({ channel: "push", status: "skipped", detail: "quiet hours" });
     else {
       try {
-        const result = await sendPush({ userId, title, body: message, data: { type, notificationId: notification._id.toString(), relatedModel, relatedId }, priority: isUrgent ? "high" : "default" });
+        const result = await sendPush({
+          userId,
+          title,
+          body: message,
+          data: { type, notificationId: notification._id.toString(), relatedModel, relatedId },
+          priority: isUrgent ? priority : "normal",
+          type,
+          metadata,
+          templateId: settings.pushTemplate || "watch_compact",
+          watchMode: settings.watchMode !== false,
+          vibrationEnabled: settings.vibrationEnabled !== false,
+        });
         deliveries.push({ channel: "push", status: result.skipped ? "skipped" : result.sent > 0 ? (result.results?.every((r) => r.mock) ? "mock" : "sent") : "failed", detail: result.reason || "" });
       } catch (err) {
         deliveries.push({ channel: "push", status: "failed", detail: err.message });
@@ -214,7 +226,7 @@ const updateSettings = async (userId, body) => {
   merge(settings.types, body.types, Object.keys(settings.types.toObject ? settings.types.toObject() : settings.types));
   merge(settings.quietHours, body.quietHours, ["enabled", "start", "end"]);
   merge(settings.reminderTimes, body.reminderTimes, ["Morning", "Afternoon", "Evening", "Night"]);
-  ["reminderLeadMinutes", "voiceAlerts", "smsPhone", "dailySummaryEmail"].forEach((k) => {
+  ["reminderLeadMinutes", "voiceAlerts", "smsPhone", "dailySummaryEmail", "pushTemplate", "watchMode", "vibrationEnabled"].forEach((k) => {
     if (body[k] !== undefined) settings[k] = body[k];
   });
   await settings.save();
@@ -237,7 +249,34 @@ const removePushToken = async (userId, token) => {
   return { removed: result.deletedCount };
 };
 
-const listPushTokens = async (userId) => PushToken.find({ userId }).select("token platform deviceName lastSeenAt");
+const registerWebPushSubscription = async (userId, { subscription, deviceName }) => {
+  if (!subscription || !subscription.endpoint || !subscription.keys?.p256dh || !subscription.keys?.auth) {
+    throw { status: 400, message: "Valid Web Push subscription object is required." };
+  }
+  const doc = await PushToken.findOneAndUpdate(
+    { token: subscription.endpoint },
+    {
+      userId,
+      token: subscription.endpoint,
+      platform: "web",
+      kind: "web_push",
+      subscription,
+      deviceName: deviceName || "Web Browser (Mibro Fit Ready)",
+      lastSeenAt: new Date(),
+    },
+    { upsert: true, new: true }
+  );
+  return doc;
+};
+
+const removeWebPushSubscription = async (userId, endpoint) => {
+  const result = endpoint
+    ? await PushToken.deleteOne({ userId, token: endpoint, kind: "web_push" })
+    : await PushToken.deleteMany({ userId, kind: "web_push" });
+  return { removed: result.deletedCount };
+};
+
+const listPushTokens = async (userId) => PushToken.find({ userId }).select("token platform kind deviceName lastSeenAt");
 
 module.exports = {
   createNotification,
@@ -251,5 +290,9 @@ module.exports = {
   updateSettings,
   registerPushToken,
   removePushToken,
+  registerWebPushSubscription,
+  removeWebPushSubscription,
   listPushTokens,
+  getVapidPublicKey,
+  getTemplatesWithPreviews,
 };

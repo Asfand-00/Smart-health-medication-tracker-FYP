@@ -44,6 +44,7 @@ import MedicationPlansPage from '../pages/MedicationPlansPage';
 import AiInsightsPage from '../pages/AiInsightsPage';
 import SecurityAuditPage from '../pages/SecurityAuditPage';
 import DoctorPatientsPage from '../pages/DoctorPatientsPage';
+import PushWatchPage from '../pages/PushWatchPage';
 
 // Route guard
 import ProtectedRoute from './ProtectedRoute';
@@ -60,6 +61,7 @@ const AppRoutes = () => {
       <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
       <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
       <Route path="/notifications" element={<ProtectedRoute><NotificationCenterPage /></ProtectedRoute>} />
+      <Route path="/push-alerts" element={<ProtectedRoute><PushWatchPage /></ProtectedRoute>} />
       <Route path="/security" element={<ProtectedRoute><SecurityAuditPage /></ProtectedRoute>} />
 
       {/* ── Sprint 7: Prescriptions & Medication Plans ─────────────── */}

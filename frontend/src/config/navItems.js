@@ -40,6 +40,7 @@ export const PATIENT_NAV = [
   { to: '/ai-insights', icon: FiCpu, label: 'AI Risk & Insights' },
   { to: '/reports', icon: FiTrendingUp, label: 'Health Reports' },
   { to: '/notifications', icon: FiRadio, label: 'Notifications' },
+  { to: '/push-alerts', icon: FiZap, label: 'Push & Watch Alerts' },
   { to: '/vitals', icon: FiActivity, label: 'Health Vitals' },
   { to: '/mood', icon: FiSmile, label: 'Mood Check' },
   { to: '/dashboard/patient/care-team', icon: FiUsers, label: 'Care Team' },
@@ -58,6 +59,7 @@ export const CAREGIVER_NAV = [
   { to: '/ai-insights', icon: FiCpu, label: 'AI Risk & Insights' },
   { to: '/dashboard/caregiver/reports', icon: FiCheckSquare, label: 'Reports & Analytics' },
   { to: '/notifications', icon: FiRadio, label: 'Notifications' },
+  { to: '/push-alerts', icon: FiZap, label: 'Push & Watch Alerts' },
   { to: '/emergency-contacts', icon: FiHeart, label: 'Emergency Support' },
   { to: '/security', icon: FiLock, label: 'Security & Audit' },
 ];
@@ -70,6 +72,7 @@ export const DOCTOR_NAV = [
   { to: '/ai-insights', icon: FiCpu, label: 'AI Risk & Insights' },
   { to: '/reports', icon: FiBarChart2, label: 'Health Analytics' },
   { to: '/notifications', icon: FiBell, label: 'Notifications' },
+  { to: '/push-alerts', icon: FiZap, label: 'Push & Watch Alerts' },
   { to: '/security', icon: FiLock, label: 'Security & Audit' },
 ];
 
@@ -82,6 +85,7 @@ export const ADMIN_NAV = [
   { to: '/security', icon: FiLock, label: 'Security & Audit' },
   { to: '/admin/system', icon: FiSettings, label: 'System Settings' },
   { to: '/notifications', icon: FiBell, label: 'Notifications' },
+  { to: '/push-alerts', icon: FiZap, label: 'Push & Watch Alerts' },
 ];
 
 export const getNavItemsByRole = (role) => {
