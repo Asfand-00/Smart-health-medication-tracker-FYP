@@ -7,20 +7,13 @@
 import { useState, useEffect } from 'react';
 import { FiHome, FiPlusCircle, FiCalendar, FiHeart, FiBell, FiTrendingUp, FiActivity, FiTrash2, FiClock } from 'react-icons/fi';
 import DashboardLayout from '../../components/layout/DashboardLayout';
+import { PATIENT_NAV as NAV_ITEMS } from '../../config/navItems';
 import Input from '../../components/ui/Input';
 import Button from '../../components/ui/Button';
 import { vitalsService } from '../../api/vitals.service';
 import toast from 'react-hot-toast';
 
-const NAV_ITEMS = [
-  { to: '/dashboard/patient', icon: FiHome,       label: 'Dashboard' },
-  { to: '/dashboard/patient/medical-profile', icon: FiHeart, label: 'Medical Profile' },
-  { to: '/medications',       icon: FiPlusCircle,  label: 'Medications' },
-  { to: '/vitals',            icon: FiActivity,    label: 'Health Vitals' },
-  { to: '/schedule',          icon: FiCalendar,    label: 'Schedule' },
-  { to: '/reminders',         icon: FiBell,        label: 'Reminders' },
-  { to: '/progress',          icon: FiTrendingUp,  label: 'Progress' },
-];
+
 
 const VitalsPage = () => {
   const [history, setHistory] = useState([]);

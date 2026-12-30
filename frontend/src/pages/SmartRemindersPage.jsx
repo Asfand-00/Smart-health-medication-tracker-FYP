@@ -1,21 +1,13 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { FiClock, FiRefreshCw, FiCheck, FiX, FiAlertCircle } from 'react-icons/fi';
 import DashboardLayout from '../components/layout/DashboardLayout';
+import { PATIENT_NAV as NAV_ITEMS } from '../config/navItems';
 import { smartReminderService } from '../api/smartReminder.service';
 import { useAccessibility } from '../context/AccessibilityContext';
 import { useSocket } from '../context/SocketContext';
 import toast from 'react-hot-toast';
 
-const NAV_ITEMS = [
-  { to: '/dashboard/patient',   icon: '🏠', label: 'Dashboard' },
-  { to: '/smart-reminders',     icon: '⏰', label: 'Smart Reminders' },
-  { to: '/adherence',           icon: '📊', label: 'My Adherence' },
-  { to: '/mood',                icon: '💖', label: 'My Mood' },
-  { to: '/medications',         icon: '💊', label: 'Medications' },
-  { to: '/vitals',              icon: '❤️', label: 'Health Vitals' },
-  { to: '/emergency-contacts',  icon: '🛡️', label: 'Emergency Support' },
-  { to: '/reports',             icon: '📈', label: 'Reports Hub' }
-];
+
 
 // Time of day visual mapping
 const TIME_STYLES = {

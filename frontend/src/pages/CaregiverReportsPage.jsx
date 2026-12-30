@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import DashboardLayout from '../components/layout/DashboardLayout';
+import { CAREGIVER_NAV as NAV_ITEMS } from '../config/navItems';
 import { caregiverDashboardService } from '../api/caregiverDashboard.service';
 import { reportsService } from '../api/reports.service';
 import AdherenceChart from '../components/ui/AdherenceChart';
@@ -7,13 +8,7 @@ import RiskBadge from '../components/ui/RiskBadge';
 import ExportButton from '../components/ui/ExportButton';
 import toast from 'react-hot-toast';
 
-const NAV_ITEMS = [
-  { to: '/dashboard/caregiver',                icon: '🏠',       label: 'Overview' },
-  { to: '/dashboard/caregiver/monitoring',     icon: '👁️',       label: 'Monitoring' },
-  { to: '/dashboard/caregiver/notes',          icon: '📝',       label: 'Notes Log' },
-  { to: '/dashboard/caregiver/alerts',         icon: '🚨',       label: 'Alerts Hub' },
-  { to: '/dashboard/caregiver/reports',        icon: '📊',       label: 'Reports & Risk' }
-];
+
 
 export default function CaregiverReportsPage() {
   const [patients, setPatients] = useState([]);

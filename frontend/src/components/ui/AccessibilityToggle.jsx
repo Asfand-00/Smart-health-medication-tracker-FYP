@@ -54,44 +54,41 @@ export default function AccessibilityToggle() {
   };
 
   return (
-    <div className="bg-slate-800/80 border border-slate-700/60 rounded-2xl p-4 backdrop-blur-md shadow-lg flex flex-col md:flex-row gap-4 items-center justify-between accessibility-ignore-contrast">
+    <div className="glass-card p-4 flex flex-col md:flex-row gap-4 items-center justify-between accessibility-ignore-contrast bg-gradient-to-r from-rose-50/80 via-white to-pink-50/80">
       <div className="flex flex-col gap-1">
-        <h4 className="text-sm font-semibold text-slate-200 flex items-center gap-2">
+        <h4 className="text-sm font-bold text-ink flex items-center gap-2">
           <span>🧠</span> Alzheimer Accessibility Controls
         </h4>
-        <p className="text-xs text-slate-400">Modify visual and audio options for a more readable, guided interface.</p>
+        <p className="text-xs text-ink-muted">Modify visual and audio options for a more readable, guided interface.</p>
       </div>
 
       <div className="flex flex-wrap gap-2 w-full md:w-auto justify-end">
-        {/* Text Size Button */}
         <button
           onClick={handleTextSizeCycle}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-700/60 hover:bg-slate-700 text-slate-100 border border-slate-600 transition-all cursor-pointer shadow-sm active:scale-95"
+          className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-rose-50 text-ink border border-rose-200 transition-all cursor-pointer shadow-sm active:scale-95"
           title="Change text scaling"
         >
-          <span>🔍</span> Font Size: <span className="text-blue-400 capitalize">{textSize.replace('-', ' ')}</span>
+          <span>🔍</span> Font Size: <span className="text-rose-600 capitalize">{textSize.replace('-', ' ')}</span>
         </button>
 
-        {/* High Contrast Button */}
         <button
           onClick={toggleContrast}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer shadow-sm active:scale-95 ${
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer shadow-sm active:scale-95 ${
             highContrast
-              ? 'bg-amber-500 border-amber-600 text-slate-950 font-bold'
-              : 'bg-slate-700/60 hover:bg-slate-700 text-slate-100 border-slate-600'
+              ? 'bg-amber-400 border-amber-500 text-slate-950 font-bold'
+              : 'bg-white hover:bg-rose-50 text-ink border-rose-200'
           }`}
           title="Toggle High Contrast Theme"
         >
-          <span>🌓</span> High Contrast: <span className={highContrast ? 'text-slate-950 font-bold' : 'text-amber-400'}>{highContrast ? 'ON' : 'OFF'}</span>
+          <span>🌓</span> High Contrast: <span className={highContrast ? 'text-slate-950 font-bold' : 'text-amber-600'}>{highContrast ? 'ON' : 'OFF'}</span>
         </button>
 
-        {/* Audio Guidance Button */}
         <button
           onClick={toggleAudio}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer shadow-sm active:scale-95 ${
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer shadow-sm active:scale-95 ${
             audioGuidance
-              ? 'bg-blue-600 border-blue-700 text-white font-bold animate-pulse'
-              : 'bg-slate-700/60 hover:bg-slate-700 text-slate-100 border-slate-600'
+              ? 'bg-rose-500 border-rose-600 text-white font-bold'
+              : 'bg-white hover:bg-rose-50 text-ink border-rose-200'
           }`}
           title="Toggle Screen Speech Prompts"
         >

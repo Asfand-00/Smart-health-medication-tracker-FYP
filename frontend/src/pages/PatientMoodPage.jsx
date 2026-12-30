@@ -1,19 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import DashboardLayout from '../components/layout/DashboardLayout';
+import { PATIENT_NAV as NAV_ITEMS } from '../config/navItems';
 import MoodSelector from '../components/ui/MoodSelector';
 import AccessibilityToggle from '../components/ui/AccessibilityToggle';
 import { caregiverDashboardService } from '../api/caregiverDashboard.service';
 import { useAuth } from '../context/AuthContext';
 import toast from 'react-hot-toast';
 
-const NAV_ITEMS = [
-  { to: '/dashboard/patient',                  icon: '🏠',       label: 'Dashboard' },
-  { to: '/smart-reminders',                    icon: '⏰',       label: 'Smart Reminders' },
-  { to: '/adherence',                          icon: '📊',       label: 'My Adherence' },
-  { to: '/mood',                               icon: '💖',       label: 'My Mood' },
-  { to: '/medications',                        icon: '💊',       label: 'Medications' },
-  { to: '/vitals',                             icon: '❤️',       label: 'Health Vitals' }
-];
+
 
 const MOOD_EMOJIS = {
   happy: '😊',

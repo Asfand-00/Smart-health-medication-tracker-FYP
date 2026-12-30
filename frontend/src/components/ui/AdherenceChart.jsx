@@ -45,14 +45,14 @@ export default function AdherenceChart({ data = [], type = 'daily' }) {
                   y1={y}
                   x2={width - paddingRight}
                   y2={y}
-                  stroke="#334155"
+                  stroke="#fda4bc"
                   strokeWidth="1"
                   strokeDasharray="4 4"
                 />
                 <text
                   x={paddingLeft - 8}
                   y={y + 4}
-                  fill="#94a3b8"
+                  fill="#8f6d80"
                   fontSize="10"
                   textAnchor="end"
                   fontFamily="sans-serif"
@@ -100,7 +100,7 @@ export default function AdherenceChart({ data = [], type = 'daily' }) {
                 <text
                   x={x + barWidth / 2}
                   y={y - 6}
-                  fill="#ffffff"
+                  fill="#2d1624"
                   fontSize="10"
                   fontWeight="bold"
                   textAnchor="middle"
@@ -114,7 +114,7 @@ export default function AdherenceChart({ data = [], type = 'daily' }) {
                 <text
                   x={x + barWidth / 2}
                   y={paddingTop + chartHeight + 16}
-                  fill="#94a3b8"
+                  fill="#8f6d80"
                   fontSize="11"
                   fontWeight="medium"
                   textAnchor="middle"
@@ -125,7 +125,7 @@ export default function AdherenceChart({ data = [], type = 'daily' }) {
                 <text
                   x={x + barWidth / 2}
                   y={paddingTop + chartHeight + 28}
-                  fill="#475569"
+                  fill="#b490a3"
                   fontSize="9"
                   textAnchor="middle"
                   fontFamily="sans-serif"
@@ -181,14 +181,14 @@ export default function AdherenceChart({ data = [], type = 'daily' }) {
                   y1={y}
                   x2={width - paddingRight}
                   y2={y}
-                  stroke="#334155"
+                  stroke="#fda4bc"
                   strokeWidth="1"
                   strokeDasharray="4 4"
                 />
                 <text
                   x={paddingLeft - 8}
                   y={y + 4}
-                  fill="#94a3b8"
+                  fill="#8f6d80"
                   fontSize="10"
                   textAnchor="end"
                   fontFamily="sans-serif"
@@ -213,7 +213,7 @@ export default function AdherenceChart({ data = [], type = 'daily' }) {
             <path
               d={pathD}
               fill="none"
-              stroke="#3b82f6"
+              stroke="#e11d5c"
               strokeWidth="3.5"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -223,8 +223,8 @@ export default function AdherenceChart({ data = [], type = 'daily' }) {
           {/* Gradients definitions */}
           <defs>
             <linearGradient id="weeklyGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#3b82f6" />
-              <stop offset="100%" stopColor="#3b82f6" stopOpacity="0" />
+              <stop offset="0%" stopColor="#f43f74" />
+              <stop offset="100%" stopColor="#f43f74" stopOpacity="0" />
             </linearGradient>
           </defs>
 
@@ -245,8 +245,8 @@ export default function AdherenceChart({ data = [], type = 'daily' }) {
                   cx={p.x}
                   cy={p.y}
                   r="4.5"
-                  fill="#3b82f6"
-                  stroke="#1e293b"
+                  fill="#e11d5c"
+                  stroke="#ffffff"
                   strokeWidth="1.5"
                 />
 
@@ -254,7 +254,7 @@ export default function AdherenceChart({ data = [], type = 'daily' }) {
                 <text
                   x={p.x}
                   y={p.y - 10}
-                  fill="#ffffff"
+                  fill="#2d1624"
                   fontSize="10"
                   fontWeight="bold"
                   textAnchor="middle"
@@ -268,7 +268,7 @@ export default function AdherenceChart({ data = [], type = 'daily' }) {
                 <text
                   x={p.x}
                   y={paddingTop + chartHeight + 18}
-                  fill="#94a3b8"
+                  fill="#8f6d80"
                   fontSize="11"
                   fontWeight="medium"
                   textAnchor="middle"

@@ -11,22 +11,14 @@ import {
   FiChevronLeft, FiChevronRight, FiInfo 
 } from 'react-icons/fi';
 import DashboardLayout from '../../components/layout/DashboardLayout';
+import { PATIENT_NAV as NAV_ITEMS } from '../../config/navItems';
 import Input from '../../components/ui/Input';
 import Button from '../../components/ui/Button';
 import { medicationService } from '../../api/medication.service';
 import toast from 'react-hot-toast';
 import { useSocket } from '../../context/SocketContext';
 
-const NAV_ITEMS = [
-  { to: '/dashboard/patient',                  icon: FiHome,       label: 'Dashboard' },
-  { to: '/dashboard/patient/medical-profile',  icon: FiHeart,      label: 'Medical Profile' },
-  { to: '/medications',                        icon: FiPlusCircle, label: 'Medications' },
-  { to: '/vitals',                             icon: FiActivity,   label: 'Health Vitals' },
-  { to: '/dashboard/patient/care-team',        icon: FiUsers,      label: 'Care Team' },
-  { to: '/schedule',                           icon: FiCalendar,   label: 'Schedule' },
-  { to: '/reminders',                          icon: FiBell,       label: 'Reminders' },
-  { to: '/progress',                           icon: FiTrendingUp, label: 'Progress' },
-];
+
 
 const TIME_PERIODS = ["Morning", "Afternoon", "Evening", "Night"];
 

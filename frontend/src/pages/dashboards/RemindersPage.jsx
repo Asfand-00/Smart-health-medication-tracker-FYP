@@ -13,17 +13,11 @@ import {
   FiBell, FiCheck, FiClock, FiAlertCircle, FiRefreshCw
 } from 'react-icons/fi';
 import DashboardLayout from '../../components/layout/DashboardLayout';
+import { PATIENT_NAV as NAV_ITEMS } from '../../config/navItems';
 import { reminderService } from '../../api/reminder.service';
 import toast from 'react-hot-toast';
 
-const NAV_ITEMS = [
-  { to: '/dashboard/patient',                  icon: FiHome,       label: 'Dashboard' },
-  { to: '/dashboard/patient/medical-profile',  icon: FiHeart,      label: 'Medical Profile' },
-  { to: '/medications',                        icon: FiPlusCircle, label: 'Medications' },
-  { to: '/vitals',                             icon: FiActivity,   label: 'Health Vitals' },
-  { to: '/dashboard/patient/care-team',        icon: FiUsers,      label: 'Care Team' },
-  { to: '/reminders',                          icon: FiBell,       label: 'Reminders' },
-];
+
 
 // Icon and color per reminder type
 const TYPE_CONFIG = {

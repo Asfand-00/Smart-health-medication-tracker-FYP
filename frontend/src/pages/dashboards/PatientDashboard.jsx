@@ -14,24 +14,14 @@ import {
   FiPlusCircle, FiClock, FiBell, FiTrendingUp, FiUsers, FiCheck, FiX, FiSmile, FiShield, FiBarChart2
 } from 'react-icons/fi';
 import DashboardLayout from '../../components/layout/DashboardLayout';
+import { PATIENT_NAV as NAV_ITEMS } from '../../config/navItems';
 import DailyVitalsModal from '../../components/ui/DailyVitalsModal';
 import { useAuth } from '../../context/AuthContext';
 import { medicationService } from '../../api/medication.service';
 import { vitalsService } from '../../api/vitals.service';
 import { useSocket } from '../../context/SocketContext';
 
-const NAV_ITEMS = [
-  { to: '/dashboard/patient',                  icon: FiHome,       label: 'Dashboard' },
-  { to: '/dashboard/patient/medical-profile',  icon: FiHeart,      label: 'Medical Profile' },
-  { to: '/medications',                        icon: FiPlusCircle, label: 'Medications' },
-  { to: '/vitals',                             icon: FiActivity,   label: 'Health Vitals' },
-  { to: '/dashboard/patient/care-team',        icon: FiUsers,      label: 'Care Team' },
-  { to: '/smart-reminders',                    icon: FiBell,       label: 'Smart Reminders' },
-  { to: '/adherence',                          icon: FiBarChart2,  label: 'My Adherence' },
-  { to: '/mood',                               icon: FiSmile,      label: 'Mood Check' },
-  { to: '/emergency-contacts',                 icon: FiShield,     label: 'Emergency Support' },
-  { to: '/reports',                            icon: FiTrendingUp, label: 'Reports Hub' }
-];
+
 
 const getGreeting = () => {
   const h = new Date().getHours();
@@ -47,7 +37,7 @@ const ProgressRing = ({ percent, color, size = 80, stroke = 8 }) => {
   const offset = circ - (percent / 100) * circ;
   return (
     <svg width={size} height={size} className="-rotate-90">
-      <circle cx={size/2} cy={size/2} r={r} fill="none" stroke="rgba(255,255,255,0.05)" strokeWidth={stroke} />
+      <circle cx={size/2} cy={size/2} r={r} fill="none" stroke="#ffe4ec" strokeWidth={stroke} />
       <circle
         cx={size/2} cy={size/2} r={r} fill="none"
         stroke={color} strokeWidth={stroke}
@@ -179,7 +169,7 @@ const PatientDashboard = () => {
           {/* Today's Taken % */}
           <div className="flex flex-col items-center gap-2">
             <div className="relative">
-              <ProgressRing percent={todayTakenPct} color="#14b8a6" />
+              <ProgressRing percent={todayTakenPct} color="#f43f74" />
               <span className="absolute inset-0 flex items-center justify-center text-white font-bold text-lg">
                 {todayTakenPct}%
               </span>
@@ -203,7 +193,7 @@ const PatientDashboard = () => {
           {/* Overall Taken % */}
           <div className="flex flex-col items-center gap-2">
             <div className="relative">
-              <ProgressRing percent={overallTakenPct} color="#3b82f6" />
+              <ProgressRing percent={overallTakenPct} color="#ec4899" />
               <span className="absolute inset-0 flex items-center justify-center text-white font-bold text-lg">
                 {overallTakenPct}%
               </span>

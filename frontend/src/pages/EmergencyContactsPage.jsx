@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { FiPhone, FiPlus, FiTrash2, FiEdit2, FiCheck, FiX, FiShield, FiMail, FiMessageSquare } from 'react-icons/fi';
 import DashboardLayout from '../components/layout/DashboardLayout';
+import { PATIENT_NAV as patientNav, CAREGIVER_NAV as caregiverNav } from '../config/navItems';
 import { caregiverDashboardService } from '../api/caregiverDashboard.service';
 import { useAuth } from '../context/AuthContext';
 import toast from 'react-hot-toast';
@@ -138,26 +139,7 @@ export default function EmergencyContactsPage() {
     }
   };
 
-  const patientNav = [
-    { to: '/dashboard/patient',                  icon: '🏠',       label: 'Dashboard' },
-    { to: '/dashboard/patient/medical-profile',  icon: '❤️',      label: 'Medical Profile' },
-    { to: '/medications',                        icon: '💊',       label: 'Medications' },
-    { to: '/vitals',                             icon: '🩺',       label: 'Health Vitals' },
-    { to: '/dashboard/patient/care-team',        icon: '👥',       label: 'Care Team' },
-    { to: '/smart-reminders',                    icon: '🔔',       label: 'Smart Reminders' },
-    { to: '/adherence',                          icon: '📈',       label: 'Adherence' },
-    { to: '/mood',                               icon: '😊',       label: 'Mood Check' },
-    { to: '/emergency-contacts',                 icon: '🚨',       label: 'Emergency Contacts' }
-  ];
 
-  const caregiverNav = [
-    { to: '/dashboard/caregiver',                icon: '🏠',       label: 'Overview' },
-    { to: '/dashboard/caregiver/monitoring',     icon: '👁️',       label: 'Monitoring' },
-    { to: '/dashboard/caregiver/notes',          icon: '📝',       label: 'Notes Log' },
-    { to: '/dashboard/caregiver/alerts',         icon: '🚨',       label: 'Alerts Hub' },
-    { to: '/dashboard/caregiver/reports',        icon: '📊',       label: 'Reports & Risk' },
-    { to: '/dashboard/caregiver/cognitive',      icon: '🧠',       label: 'Cognitive Status' }
-  ];
 
   const currentPatientName = isCaregiver && patients.find(p => p.patientId === selectedPatientId)
     ? `${patients.find(p => p.patientId === selectedPatientId).firstName} ${patients.find(p => p.patientId === selectedPatientId).lastName}`

@@ -1,0 +1,57 @@
+{
+  "name": "smart-medication-tracker-mobile",
+  "version": "1.0.0",
+  "main": "expo-router/entry",
+  "dependencies": {
+    "@expo/vector-icons": "^15.0.2",
+    "@react-native-async-storage/async-storage": "2.2.1",
+    "@react-native-community/datetimepicker": "9.3.1",
+    "@react-native-community/netinfo": "12.1.2",
+    "@tanstack/react-query": "^5.104.0",
+    "axios": "^1.20.0",
+    "expo": "^59.0.7",
+    "expo-build-properties": "~59.0.2",
+    "expo-constants": "~59.0.1",
+    "expo-device": "~59.0.0",
+    "expo-document-picker": "~59.0.0",
+    "expo-file-system": "~59.0.3",
+    "expo-font": "~59.0.1",
+    "expo-image-picker": "~59.0.1",
+    "expo-linking": "~59.0.1",
+    "expo-notifications": "~59.0.3",
+    "expo-print": "~59.0.0",
+    "expo-router": "~59.0.7",
+    "expo-secure-store": "~59.0.1",
+    "expo-sharing": "~59.0.4",
+    "expo-speech": "~59.0.0",
+    "expo-splash-screen": "~59.0.5",
+    "expo-status-bar": "~59.0.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.89.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.31.0",
+    "react-native-svg": "15.16.2",
+    "react-native-web": "0.22.0",
+    "socket.io-client": "^4.8.4"
+  },
+  "devDependencies": {
+    "@types/react": "~19.3.0",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "start": "node scripts/start.js",
+    "setup": "node scripts/setup.js",
+    "start:tunnel": "node scripts/start.js --tunnel",
+    "start:clear": "node scripts/start.js --clear",
+    "android": "node scripts/start.js --android",
+    "ios": "node scripts/start.js --ios",
+    "web": "node scripts/start.js --web",
+    "typecheck": "tsc --noEmit",
+    "doctor": "npx expo-doctor"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20.19.4"
+  }
+}

@@ -1,16 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { FiPlus, FiTrash2, FiEdit, FiSave, FiX } from 'react-icons/fi';
 import DashboardLayout from '../components/layout/DashboardLayout';
+import { CAREGIVER_NAV as NAV_ITEMS } from '../config/navItems';
 import { caregiverDashboardService } from '../api/caregiverDashboard.service';
 import toast from 'react-hot-toast';
 
-const NAV_ITEMS = [
-  { to: '/dashboard/caregiver',                icon: '🏠',       label: 'Overview' },
-  { to: '/dashboard/caregiver/monitoring',     icon: '👁️',       label: 'Monitoring' },
-  { to: '/dashboard/caregiver/notes',          icon: '📝',       label: 'Notes Log' },
-  { to: '/dashboard/caregiver/alerts',         icon: '🚨',       label: 'Alerts Hub' },
-  { to: '/dashboard/caregiver/reports',        icon: '📊',       label: 'Reports & Risk' }
-];
+
 
 export default function CaregiverNotesPage() {
   const [patients, setPatients] = useState([]);

@@ -2,20 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { FiTrendingUp, FiClock, FiFileText } from 'react-icons/fi';
 import DashboardLayout from '../components/layout/DashboardLayout';
+import { PATIENT_NAV as NAV_ITEMS } from '../config/navItems';
 import { adherenceService } from '../api/adherence.service';
 import AdherenceChart from '../components/ui/AdherenceChart';
 import ExportButton from '../components/ui/ExportButton';
 import AccessibilityToggle from '../components/ui/AccessibilityToggle';
 import toast from 'react-hot-toast';
 
-const NAV_ITEMS = [
-  { to: '/dashboard/patient',                  icon: '🏠',       label: 'Dashboard' },
-  { to: '/smart-reminders',                    icon: '⏰',       label: 'Smart Reminders' },
-  { to: '/adherence',                          icon: '📊',       label: 'My Adherence' },
-  { to: '/mood',                               icon: '💖',       label: 'My Mood' },
-  { to: '/medications',                        icon: '💊',       label: 'Medications' },
-  { to: '/vitals',                             icon: '❤️',       label: 'Health Vitals' }
-];
+
 
 export default function AdherenceDashboardPage() {
   const [todayData, setTodayData] = useState(null);

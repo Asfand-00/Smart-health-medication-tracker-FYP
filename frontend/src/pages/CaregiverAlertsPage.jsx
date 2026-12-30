@@ -1,17 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { FiCheck, FiAlertTriangle } from 'react-icons/fi';
 import DashboardLayout from '../components/layout/DashboardLayout';
+import { CAREGIVER_NAV as NAV_ITEMS } from '../config/navItems';
 import { caregiverDashboardService } from '../api/caregiverDashboard.service';
 import { notificationService } from '../api/notification.service';
 import toast from 'react-hot-toast';
 
-const NAV_ITEMS = [
-  { to: '/dashboard/caregiver',                icon: '🏠',       label: 'Overview' },
-  { to: '/dashboard/caregiver/monitoring',     icon: '👁️',       label: 'Monitoring' },
-  { to: '/dashboard/caregiver/notes',          icon: '📝',       label: 'Notes Log' },
-  { to: '/dashboard/caregiver/alerts',         icon: '🚨',       label: 'Alerts Hub' },
-  { to: '/dashboard/caregiver/reports',        icon: '📊',       label: 'Reports & Risk' }
-];
+
 
 const ALERT_ICONS = {
   missed_dose: { icon: '💊', bg: 'border-l-rose-500 bg-gradient-to-r from-rose-950/30 to-transparent' },
