@@ -5,14 +5,16 @@
  */
 import { Ionicons } from '@expo/vector-icons';
 import { Link } from 'expo-router';
-import { ComponentRef, useRef, useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { ComponentRef, useEffect, useRef, useState } from 'react';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ApiError } from '../api/client';
+import { ServerUrlSheet } from '../components/ServerUrlSheet';
 import { AppText } from '../components/ui/AppText';
 import { Button } from '../components/ui/Button';
 import { TextField } from '../components/ui/Form';
+import { getServerOrigin, subscribeServerOrigin } from '../config/env';
 import { useTheme } from '../context/AccessibilityContext';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
@@ -29,6 +31,10 @@ export default function LoginScreen() {
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
   const [loading, setLoading] = useState(false);
+  const [serverOrigin, setServerOrigin] = useState(getServerOrigin);
+  const [serverOpen, setServerOpen] = useState(false);
+
+  useEffect(() => subscribeServerOrigin((origin) => setServerOrigin(origin)), []);
 
   const submit = async () => {
     const next: typeof errors = {};
@@ -117,9 +123,24 @@ export default function LoginScreen() {
                 </AppText>
               </Link>
             </View>
+            <Pressable
+              onPress={() => setServerOpen(true)}
+              style={[styles.serverBtn, { borderColor: colors.borderStrong, backgroundColor: colors.surface }]}
+              accessibilityRole="button"
+              accessibilityLabel="Change backend server URL"
+            >
+              <Ionicons name="server-outline" size={14} color={colors.textFaint} />
+              <AppText variant="caption" tone="faint" numberOfLines={1} style={styles.serverText}>
+                {serverOrigin}
+              </AppText>
+              <AppText variant="caption" tone="primary" weight="700">
+                Change
+              </AppText>
+            </Pressable>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
+      <ServerUrlSheet visible={serverOpen} onClose={() => setServerOpen(false)} />
     </SafeAreaView>
   );
 }
@@ -131,4 +152,16 @@ const styles = StyleSheet.create({
   logo: { width: 64, height: 64, borderRadius: 18, alignItems: 'center', justifyContent: 'center', marginBottom: 4 },
   form: { gap: spacing.md },
   footer: { flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', paddingVertical: spacing.sm },
+  serverBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+    borderRadius: 10,
+    borderWidth: 1,
+    marginTop: spacing.xs,
+  },
+  serverText: { flexShrink: 1 },
 });

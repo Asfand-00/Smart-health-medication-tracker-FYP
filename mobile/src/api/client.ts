@@ -12,7 +12,7 @@
  */
 import axios, { AxiosError, AxiosResponse } from 'axios';
 
-import { API_BASE_URL, REQUEST_TIMEOUT_MS } from '../config/env';
+import { getApiBaseUrl, REQUEST_TIMEOUT_MS } from '../config/env';
 import type { ApiEnvelope } from '../types/models';
 
 export type ApiErrorKind =
@@ -45,7 +45,7 @@ export class ApiError extends Error {
 }
 
 export const api = axios.create({
-  baseURL: API_BASE_URL,
+  baseURL: getApiBaseUrl(),
   timeout: REQUEST_TIMEOUT_MS,
   headers: { 'Content-Type': 'application/json' },
 });
@@ -62,6 +62,7 @@ export function setUnauthorizedHandler(handler: (() => void) | null) {
 }
 
 api.interceptors.request.use((config) => {
+  config.baseURL = getApiBaseUrl();
   if (authToken) {
     config.headers.Authorization = `Bearer ${authToken}`;
   }

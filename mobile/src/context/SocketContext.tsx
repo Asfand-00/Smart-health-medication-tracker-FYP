@@ -19,7 +19,7 @@ import { AppState } from 'react-native';
 import { io, Socket } from 'socket.io-client';
 
 import { qk } from '../api/queryClient';
-import { SERVER_ORIGIN } from '../config/env';
+import { getServerOrigin, subscribeServerOrigin } from '../config/env';
 import { useAccessibility } from './AccessibilityContext';
 import { useAuth } from './AuthContext';
 import { useToast } from './ToastContext';
@@ -49,7 +49,10 @@ export function SocketProvider({ children }: { children: ReactNode }) {
   const { speakAlways } = useAccessibility();
   const [connected, setConnected] = useState(false);
   const [missedAlerts, setMissedAlerts] = useState<MissedMedicationAlert[]>([]);
+  const [serverOrigin, setServerOrigin] = useState(getServerOrigin);
   const socketRef = useRef<Socket | null>(null);
+
+  useEffect(() => subscribeServerOrigin((origin) => setServerOrigin(origin)), []);
 
   // Handlers read the latest toast/speech functions without re-connecting.
   const handlersRef = useRef({ toast, speakAlways });
@@ -64,7 +67,7 @@ export function SocketProvider({ children }: { children: ReactNode }) {
       return;
     }
 
-    const socket = io(SERVER_ORIGIN, {
+    const socket = io(serverOrigin, {
       transports: ['websocket'],
       reconnection: true,
       reconnectionDelay: 2000,
@@ -169,7 +172,7 @@ export function SocketProvider({ children }: { children: ReactNode }) {
       socketRef.current = null;
       setConnected(false);
     };
-  }, [isAuthenticated, userId, role, queryClient]);
+  }, [isAuthenticated, userId, role, queryClient, serverOrigin]);
 
   const value = useMemo(
     () => ({

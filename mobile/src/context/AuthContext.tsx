@@ -16,6 +16,7 @@ import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, 
 
 import { ApiError, setAuthToken, setUnauthorizedHandler } from '../api/client';
 import { authApi } from '../api/services';
+import { loadSavedServerOrigin } from '../config/env';
 import type { RegisterPayload, User } from '../types/models';
 import { secureStorage, STORAGE_KEYS } from '../utils/storage';
 import { useToast } from './ToastContext';
@@ -64,6 +65,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     let cancelled = false;
     (async () => {
       try {
+        await loadSavedServerOrigin();
         const [savedToken, savedUser] = await Promise.all([
           secureStorage.get(STORAGE_KEYS.token),
           secureStorage.get(STORAGE_KEYS.user),

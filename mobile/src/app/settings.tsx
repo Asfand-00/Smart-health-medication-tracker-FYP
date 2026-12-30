@@ -8,19 +8,20 @@ import Constants from 'expo-constants';
 import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Platform, View } from 'react-native';
 
 import { errorMessage } from '../api/client';
 import { authApi, userApi } from '../api/services';
 import { AccessibilityControls } from '../components/AccessibilityControls';
+import { ServerUrlSheet } from '../components/ServerUrlSheet';
 import { AppText } from '../components/ui/AppText';
 import { Button } from '../components/ui/Button';
 import { Card, Divider, KeyValue, ListItem, SectionHeader } from '../components/ui/Card';
 import { TextField } from '../components/ui/Form';
 import { Screen, screenStyles } from '../components/ui/Screen';
 import { Sheet } from '../components/ui/Sheet';
-import { API_BASE_URL, SERVER_ORIGIN_SOURCE } from '../config/env';
+import { getApiBaseUrl, getServerOriginSource, subscribeServerOrigin } from '../config/env';
 import { useTheme } from '../context/AccessibilityContext';
 import { useAuth, useCurrentUser } from '../context/AuthContext';
 import { useSocket } from '../context/SocketContext';
@@ -38,6 +39,16 @@ export default function SettingsScreen() {
 
   // ── change password ──
   const [pwOpen, setPwOpen] = useState(false);
+  const [serverOpen, setServerOpen] = useState(false);
+  const [apiBaseUrl, setApiBaseUrl] = useState(getApiBaseUrl);
+  const [originSource, setOriginSource] = useState(getServerOriginSource);
+
+  useEffect(() => {
+    return subscribeServerOrigin((origin, source) => {
+      setApiBaseUrl(`${origin}/api`);
+      setOriginSource(source);
+    });
+  }, []);
   const [pw, setPw] = useState({ current: '', next: '', confirm: '' });
   const [pwErrors, setPwErrors] = useState<{ current?: string; next?: string; confirm?: string }>({});
   const changePassword = useMutation({
@@ -166,11 +177,12 @@ export default function SettingsScreen() {
 
       <SectionHeader title="Connection" icon="server-outline" />
       <Card>
-        <KeyValue label="API server" value={API_BASE_URL} />
-        <KeyValue label="Configured from" value={SERVER_ORIGIN_SOURCE} />
+        <KeyValue label="API server" value={apiBaseUrl} />
+        <KeyValue label="Configured from" value={originSource} />
         <KeyValue label="Real-time updates" value={connected ? 'Connected' : 'Not connected'} />
         <KeyValue label="Last sign-in" value={user.lastLoginAt ? formatDateTime(user.lastLoginAt) : '—'} />
         <KeyValue label="App version" value={Constants.expoConfig?.version ?? '—'} />
+        <Button title="Change server URL" icon="create-outline" variant="secondary" onPress={() => setServerOpen(true)} />
       </Card>
 
       <Sheet
@@ -237,6 +249,7 @@ export default function SettingsScreen() {
           </AppText>
         </View>
       </Sheet>
+      <ServerUrlSheet visible={serverOpen} onClose={() => setServerOpen(false)} />
     </Screen>
   );
 }
